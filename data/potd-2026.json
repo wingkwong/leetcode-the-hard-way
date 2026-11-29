@@ -2322,5 +2322,12 @@
     "title": "Maximum Number of Items From Sale II",
     "slug": "maximum-number-of-items-from-sale-ii",
     "solutionUrl": "/solutions/3900-3999/maximum-number-of-items-from-sale-ii-medium/"
+  },
+  {
+    "date": "2026-11-29",
+    "questionId": "2076",
+    "title": "Process Restricted Friend Requests",
+    "slug": "process-restricted-friend-requests",
+    "solutionUrl": null
   }
 ]
