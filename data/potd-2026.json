@@ -2329,5 +2329,12 @@
     "title": "Process Restricted Friend Requests",
     "slug": "process-restricted-friend-requests",
     "solutionUrl": "/solutions/2000-2099/process-restricted-friend-requests-hard/"
+  },
+  {
+    "date": "2026-11-30",
+    "questionId": "1357",
+    "title": "Apply Discount Every n Orders",
+    "slug": "apply-discount-every-n-orders",
+    "solutionUrl": null
   }
 ]
