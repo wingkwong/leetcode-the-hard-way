@@ -2336,5 +2336,12 @@
     "title": "Apply Discount Every n Orders",
     "slug": "apply-discount-every-n-orders",
     "solutionUrl": "/solutions/1300-1399/apply-discount-every-n-orders-medium/"
+  },
+  {
+    "date": "2026-12-01",
+    "questionId": "1201",
+    "title": "Ugly Number III",
+    "slug": "ugly-number-iii",
+    "solutionUrl": "/solutions/1200-1299/ugly-number-iii-medium/"
   }
 ]
