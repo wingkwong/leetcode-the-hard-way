@@ -2343,5 +2343,12 @@
     "title": "Ugly Number III",
     "slug": "ugly-number-iii",
     "solutionUrl": "/solutions/1200-1299/ugly-number-iii-medium/"
+  },
+  {
+    "date": "2026-12-02",
+    "questionId": "1202",
+    "title": "Smallest String With Swaps",
+    "slug": "smallest-string-with-swaps",
+    "solutionUrl": "/solutions/1200-1299/smallest-string-with-swaps-medium/"
   }
 ]
