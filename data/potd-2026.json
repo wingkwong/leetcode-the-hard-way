@@ -2350,5 +2350,12 @@
     "title": "Smallest String With Swaps",
     "slug": "smallest-string-with-swaps",
     "solutionUrl": "/solutions/1200-1299/smallest-string-with-swaps-medium/"
+  },
+  {
+    "date": "2026-12-03",
+    "questionId": "1203",
+    "title": "Sort Items by Groups Respecting Dependencies",
+    "slug": "sort-items-by-groups-respecting-dependencies",
+    "solutionUrl": null
   }
 ]
