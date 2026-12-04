@@ -2357,5 +2357,12 @@
     "title": "Sort Items by Groups Respecting Dependencies",
     "slug": "sort-items-by-groups-respecting-dependencies",
     "solutionUrl": null
+  },
+  {
+    "date": "2026-12-04",
+    "questionId": "3884",
+    "title": "First Matching Character From Both Ends",
+    "slug": "first-matching-character-from-both-ends",
+    "solutionUrl": null
   }
 ]
