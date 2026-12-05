@@ -67,8 +67,9 @@ function renderMarkdown() {
 
   let frontMatter = '';
 
+  frontMatter += `title: LeetCode XXXX – XXXXXXX\n`;
   frontMatter += `description: 'TBC'\n`;
-  frontMatter += `draft: 'true'\n`;
+  frontMatter += `tags: ['XXX']\n`;
 
   if (meta.topics.length > 0) {
     frontMatter += `tags: [`;
