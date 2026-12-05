@@ -2364,5 +2364,12 @@
     "title": "First Matching Character From Both Ends",
     "slug": "first-matching-character-from-both-ends",
     "solutionUrl": "/solutions/3800-3899/first-matching-character-from-both-ends-easy/"
+  },
+  {
+    "date": "2026-12-05",
+    "questionId": "3561",
+    "title": "Resulting String After Adjacent Removals",
+    "slug": "resulting-string-after-adjacent-removals",
+    "solutionUrl": null
   }
 ]
