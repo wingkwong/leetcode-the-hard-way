@@ -67,7 +67,7 @@ function renderMarkdown() {
 
   let frontMatter = '';
 
-  frontMatter += `title: LeetCode XXXX – XXXXXXX\n`;
+  frontMatter += `title: 'LeetCode XXXX - XXXXXXX'\n`;
   frontMatter += `description: 'TBC'\n`;
   frontMatter += `tags: ['XXX']\n`;
 
