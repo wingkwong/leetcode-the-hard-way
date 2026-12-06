@@ -2371,5 +2371,12 @@
     "title": "Resulting String After Adjacent Removals",
     "slug": "resulting-string-after-adjacent-removals",
     "solutionUrl": "/solutions/3500-3599/resulting-string-after-adjacent-removals-medium/"
+  },
+  {
+    "date": "2026-12-06",
+    "questionId": "2097",
+    "title": "Valid Arrangement of Pairs",
+    "slug": "valid-arrangement-of-pairs",
+    "solutionUrl": "/solutions/2000-2099/valid-arrangement-of-pairs-hard/"
   }
 ]

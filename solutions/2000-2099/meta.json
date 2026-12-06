@@ -12,6 +12,7 @@
     "2075-decode-the-slanted-ciphertext-medium",
     "2076-process-restricted-friend-requests-hard",
     "2089-find-target-indices-after-sorting-array-easy",
-    "2091-removing-minimum-and-maximum-from-array-medium"
+    "2091-removing-minimum-and-maximum-from-array-medium",
+    "2097-valid-arrangement-of-pairs-hard"
   ]
 }
