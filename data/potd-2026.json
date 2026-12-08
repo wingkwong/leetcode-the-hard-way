@@ -2385,5 +2385,12 @@
     "title": "Minimum Number of Food Buckets to Feed the Hamsters",
     "slug": "minimum-number-of-food-buckets-to-feed-the-hamsters",
     "solutionUrl": "/solutions/2000-2099/minimum-number-of-food-buckets-to-feed-the-hamsters-medium/"
+  },
+  {
+    "date": "2026-12-08",
+    "questionId": "2256",
+    "title": "Minimum Average Difference",
+    "slug": "minimum-average-difference",
+    "solutionUrl": "/solutions/2200-2299/minimum-average-difference-medium/"
   }
 ]
