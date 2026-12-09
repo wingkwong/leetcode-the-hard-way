@@ -2392,5 +2392,12 @@
     "title": "Minimum Average Difference",
     "slug": "minimum-average-difference",
     "solutionUrl": "/solutions/2200-2299/minimum-average-difference-medium/"
+  },
+  {
+    "date": "2026-12-09",
+    "questionId": "2301",
+    "title": "Match Substring After Replacement",
+    "slug": "match-substring-after-replacement",
+    "solutionUrl": null
   }
 ]
