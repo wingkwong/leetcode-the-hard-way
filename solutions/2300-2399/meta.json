@@ -3,6 +3,7 @@
   "description": "Solutions categorised by Problem IDs",
   "pages": [
     "2300-successful-pairs-of-spells-and-potions-medium",
+    "2301-match-substring-after-replacement-hard",
     "2302-count-subarrays-with-score-less-than-k",
     "2331-evaluate-boolean-binary-tree-easy",
     "2332-the-latest-time-to-catch-a-bus-medium",
