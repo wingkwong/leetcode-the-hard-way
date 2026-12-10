@@ -47,6 +47,7 @@
     "2276-count-integers-in-intervals-hard",
     "2278-percentage-of-letter-in-string",
     "2279-maximum-bags-with-full-capacity-of-rock-medium",
-    "2280-minimum-lines-to-represent-a-line-chart-medium"
+    "2280-minimum-lines-to-represent-a-line-chart-medium",
+    "2295-replace-elements-in-an-array-medium"
   ]
 }
