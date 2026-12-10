@@ -2399,5 +2399,12 @@
     "title": "Match Substring After Replacement",
     "slug": "match-substring-after-replacement",
     "solutionUrl": "/solutions/2300-2399/match-substring-after-replacement-hard/"
+  },
+  {
+    "date": "2026-12-10",
+    "questionId": "2295",
+    "title": "Replace Elements in an Array",
+    "slug": "replace-elements-in-an-array",
+    "solutionUrl": null
   }
 ]
