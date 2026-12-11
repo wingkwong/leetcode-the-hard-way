@@ -14,7 +14,7 @@ export function SponsorPanel({ className }: SponsorPanelProps) {
         <a
           rel="sponsored"
           className="sponsor-card"
-          href="https://www.awin1.com/awclick.php?gid=526254&mid=95005&awinaffid=2074225&linkid=4003993&clickref=leetcodethehardway.com"
+          href="https://algo.monster?fpr=leetcode-the-hard-way-77ba98"
           target="_blank"
         >
           <img
