@@ -2406,5 +2406,12 @@
     "title": "Replace Elements in an Array",
     "slug": "replace-elements-in-an-array",
     "solutionUrl": "/solutions/2200-2299/replace-elements-in-an-array-medium/"
+  },
+  {
+    "date": "2026-12-11",
+    "questionId": "3983",
+    "title": "Subsequence After One Replacement",
+    "slug": "subsequence-after-one-replacement",
+    "solutionUrl": null
   }
 ]
