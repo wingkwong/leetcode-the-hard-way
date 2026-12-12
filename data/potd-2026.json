@@ -2413,5 +2413,12 @@
     "title": "Subsequence After One Replacement",
     "slug": "subsequence-after-one-replacement",
     "solutionUrl": "/solutions/3800-3899/subsequence-after-one-replacement-medium/"
+  },
+  {
+    "date": "2026-12-12",
+    "questionId": "3732",
+    "title": "Maximum Product of Three Elements After One Replacement",
+    "slug": "maximum-product-of-three-elements-after-one-replacement",
+    "solutionUrl": "/solutions/3700-3799/maximum-product-of-three-elements-after-one-replacement-medium/"
   }
 ]
