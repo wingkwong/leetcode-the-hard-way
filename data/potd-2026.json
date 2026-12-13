@@ -2420,5 +2420,12 @@
     "title": "Maximum Product of Three Elements After One Replacement",
     "slug": "maximum-product-of-three-elements-after-one-replacement",
     "solutionUrl": "/solutions/3700-3799/maximum-product-of-three-elements-after-one-replacement-medium/"
+  },
+  {
+    "date": "2026-12-13",
+    "questionId": "1844",
+    "title": "Replace All Digits with Characters",
+    "slug": "replace-all-digits-with-characters",
+    "solutionUrl": "/solutions/1800-1899/replace-all-digits-with-characters-easy/"
   }
 ]
