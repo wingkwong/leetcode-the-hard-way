@@ -2427,5 +2427,12 @@
     "title": "Replace All Digits with Characters",
     "slug": "replace-all-digits-with-characters",
     "solutionUrl": "/solutions/1800-1899/replace-all-digits-with-characters-easy/"
+  },
+  {
+    "date": "2026-12-14",
+    "questionId": "2088",
+    "title": "Count Fertile Pyramids in a Land",
+    "slug": "count-fertile-pyramids-in-a-land",
+    "solutionUrl": null
   }
 ]
