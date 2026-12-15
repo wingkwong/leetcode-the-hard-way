@@ -1,7 +1,7 @@
 ---
 title: 'LeetCode 1992 – Find All Groups of Farmland'
 description: 'Locate rectangular farmland groups by traversing connected cells and recording the corners of each group.'
-tags: [Graphs, DFS]
+tags: [Graphs, DFS, Matrix]
 rating: 1539
 ---
 
@@ -57,60 +57,55 @@ There are no groups of farmland.
 - land consists of only 0's and 1's.
 - Groups of farmland are rectangular in shape.
 
-## Approach 1: DFS
+## Approach 1: Expand from the Top-Left
 
-Time Complexity: $$O(n * m + n * m * 4)$$
+Every group of farmland is a solid rectangle, and two groups never touch. A rectangle has exactly one top-left cell. If we record a group only when we stand on that cell, each group is reported once.
 
-Space Complexity: $$O(n*m)$$ for visited set / array
+A cell $(i, j)$ is the top-left of a group when all three of these are true:
+
+1. $land[i][j]$ is farmland ($1$).
+2. There is no farmland directly above it. That is true on the first row, and also when $land[i - 1][j]$ is forest.
+3. There is no farmland directly to the left. That is true in the first column, and also when $land[i][j - 1]$ is forest.
+
+In code, $i and land[i - 1][j]$ is true only when a row above exists **and** that cell is farmland. $not$ flips it, so the check means "no farmland above". The same idea applies to the cell on the left.
+
+From that top-left cell, two short walks find the opposite corner:
+
+- Move down column $j$ while the next cell is still farmland. The last farmland row is $r$.
+- Move right along row $i$ while the next cell is still farmland. The last farmland column is $c$.
+
+The group is a filled rectangle, so every row has the same width and every column has the same height. $(r, c)$ is the bottom-right corner. Append $[i, j, r, c]$.
+
+Cells inside the rectangle are skipped later. Each of them has farmland above it or to its left, so they fail the top-left test.
+
+Take $land = [[1,0,0],[0,1,1],[0,1,1]]$:
+
+- $(0, 0)$ is farmland with nothing above or to the left. The cell below is forest, and the cell to the right is forest, so the group is $[0, 0, 0, 0]$.
+- $(1, 1)$ is farmland. The cell above is forest, and the cell to the left is forest. Walking down reaches row $2$. Walking right reaches column $2$. The group is $[1, 1, 2, 2]$.
+- $(1, 2)$, $(2, 1)$, and $(2, 2)$ are farmland too, but each has farmland above or to the left. They belong to the group already recorded.
+
+No extra grid is needed. Groups never touch, and only a top-left cell starts a new answer.
+
+The time complexity is $O(mn)$. Every cell is checked once, and the two walks only follow the top and left edges of each group. The space complexity is $O(1)$ besides the output.
 
 <Tabs>
 <TabItem value="py" label="Python">
 
-<SolutionAuthor name="@dhanu084" />
+<SolutionAuthor name="@wkw"/>
 
-```python
+```py
 class Solution:
-    def findFarmland(self, land: List[List[int]]) -> List[List[int]]:
-
-        n, m = len(land), len(land[0])
-        visited = set()
+    def findFarmland(self, land: list[list[int]]) -> list[list[int]]:
+        m, n = len(land), len(land[0])
         res = []
-
-        def dfs(r, c , max_coords):
-
-            # if the row or col is out of bounds or already visited or is a forest just return
-            if r < 0 or c < 0 or r >= n or c >= m or (r, c) in visited or land[r][c] == 0:
-                return
-
-            # update the visited coordinates in the set
-            visited.add((r, c))
-            '''
-                update the ending coordinates in the array when ever
-                we find more connected farmlands and increase coordinates
-            '''
-            max_coords[0] = max(max_coords[0], r)
-            max_coords[1] = max(max_coords[1], c)
-
-            # traverse all 4 adjacent directions to find connected farmlands
-            for (del_row, del_col) in [(1, 0), (0, 1), (-1, 0), (0, -1)]:
-                dfs(del_row + r, del_col + c, max_coords)
-
-        for i in range(n):
-            for j in range(m):
-                # whenever we find a land, mark all its group as visited using dfs
-                if land[i][j] == 1 and (i, j) not in visited:
-                    # start is the array of indices where the farm land starts
-                    start = [i, j]
-                    '''
-                        end is the array of indices where the farm land ends
-                        It gets updated in the dfs call
-                    '''
-                    end = [-1, -1]
-                    dfs(i, j, end)
-                    # once we have our start and end corrdinates just concantenate and add it to results
-                    res.append(start + end)
+        for i in range(m):
+            for j in range(n):
+                if land[i][j] and not (i and land[i - 1][j]) and not (j and land[i][j - 1]):
+                    r, c = i, j
+                    while r + 1 < m and land[r + 1][j]: r += 1
+                    while c + 1 < n and land[i][c + 1]: c += 1
+                    res.append([i, j, r, c])
         return res
-
 ```
 
 </TabItem>
