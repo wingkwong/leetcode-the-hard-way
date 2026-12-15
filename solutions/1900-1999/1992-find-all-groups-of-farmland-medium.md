@@ -67,7 +67,7 @@ A cell $(i, j)$ is the top-left of a group when all three of these are true:
 2. There is no farmland directly above it. That is true on the first row, and also when $land[i - 1][j]$ is forest.
 3. There is no farmland directly to the left. That is true in the first column, and also when $land[i][j - 1]$ is forest.
 
-In code, $i and land[i - 1][j]$ is true only when a row above exists **and** that cell is farmland. $not$ flips it, so the check means "no farmland above". The same idea applies to the cell on the left.
+$i$ and $land[i - 1][j]$ is true only when a row above exists and that cell is farmland. $not$ flips it, so the check means "no farmland above". The same idea applies to the cell on the left.
 
 From that top-left cell, two short walks find the opposite corner:
 
