@@ -2441,5 +2441,12 @@
     "title": "Find All Groups of Farmland",
     "slug": "find-all-groups-of-farmland",
     "solutionUrl": "/solutions/1900-1999/find-all-groups-of-farmland-medium/"
+  },
+  {
+    "date": "2026-12-16",
+    "questionId": "3738",
+    "title": "Longest Non-Decreasing Subarray After Replacing at Most One Element",
+    "slug": "longest-non-decreasing-subarray-after-replacing-at-most-one-element",
+    "solutionUrl": "/solutions/3700-3799/longest-non-decreasing-subarray-after-replacing-at-most-one-element-medium/"
   }
 ]
