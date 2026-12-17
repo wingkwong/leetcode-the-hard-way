@@ -60,7 +60,7 @@ For an interior index $i$, the new value can follow either neighbor alone. That 
 
 Both neighbors join when $nums[i + 1] - nums[i - 1]$ is even. The common difference is
 
-$$d = \frac{nums[i + 1] - nums[i - 1]}{2},$$
+$$d = \frac{nums[i + 1] - nums[i - 1]}{2}$$
 
 and the new value is $nums[i - 1] + d$. Keep the whole left run only when it already uses difference $d$, that is when $i > 1$ and $nums[i - 1] - nums[i - 2] = d$. Its length is then $l[i - 1]$. Otherwise the left piece is only $nums[i - 1]$, so its length is $1$. Keep the whole right run when $nums[i + 2] - nums[i + 1] = d$. Its length is then $r[i + 1]$. Otherwise the right piece is only $nums[i + 1]$, so its length is $1$. Those two pieces plus the new element form one arithmetic subarray.
 
