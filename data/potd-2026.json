@@ -2448,5 +2448,12 @@
     "title": "Longest Non-Decreasing Subarray After Replacing at Most One Element",
     "slug": "longest-non-decreasing-subarray-after-replacing-at-most-one-element",
     "solutionUrl": "/solutions/3700-3799/longest-non-decreasing-subarray-after-replacing-at-most-one-element-medium/"
+  },
+  {
+    "date": "2026-12-17",
+    "questionId": "3872",
+    "title": "Longest Arithmetic Sequence After Changing At Most One Element",
+    "slug": "longest-arithmetic-sequence-after-changing-at-most-one-element",
+    "solutionUrl": "/solutions/3800-3899/longest-arithmetic-sequence-after-changing-at-most-one-element-medium/"
   }
 ]
