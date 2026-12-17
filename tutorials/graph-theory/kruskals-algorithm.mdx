@@ -23,7 +23,7 @@ Here are the steps to find the MST using Kruskal's algorithm:
    - Otherwise, discard the edge.
 4. Repeat steps 3 until all the vertices are included in the MST.
 
-The time complexity of Kruskal's algorithm is $O(E log E)$ where $E$ is the number of edges in the graph. It is more efficient than Prim's algorithm when the number of edges is much larger than the number of vertices.
+The time complexity of Kruskal's algorithm is $$O(E \log E)$$, where $$E$$ is the number of edges. Prim's algorithm with a binary heap is $$O((V + E) \log V)$$. Kruskal is the better fit on a sparse graph. Prim is usually the better fit when the graph is dense, because $$E$$ is then close to $$V^2$$.
 
 #### Implementation
 

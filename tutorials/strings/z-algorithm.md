@@ -27,62 +27,32 @@ In $O(n)$ time complexity, the Z-array makes it possible for a quick string patt
 
    - For each index $i$, determine the Z-value as follows:
      - If $i > r$, you do not have any previous information about the substrings that start from $i$, so compare $S[i]$ onwards with the beginning of $S$ until you encounter a mismatch. Update $Z[i]$ and adjust $l$ and $r$ accordingly.
-     - If $i \leq r$, then $i$ is within the bounds of a previously computed substring. Use previously computed Z-values to potentially skip some comparisons:
-     - Compute $k = i - l$.
-     - If $Z[k] < r - i + 1$, then $Z[i] = Z[k]$
+     - If $i \leq r$, then $i$ is inside a window that already matches a prefix. Let $k = i - l$.
+     - If $Z[k] < r - i + 1$, copy it: $Z[i] = Z[k]$. That match ends before $r$, so no new comparison is needed.
+     - If $Z[k] \ge r - i + 1$, the copied information stops at $r$. Set $Z[i] = r - i + 1$, then keep comparing past $r$.
 
 3. **Using the Z-array**:
    - The Z-array can be used directly to solve various string matching problems, such as finding a pattern within a text.
 
 ### Dry Run
 
-We'll take the string $S = "abacabad"$ to demonstrate how Z-values are computed step-by-step. Our goal is to compute the Z-array for $S$. The Z-array, $Z$, will store the length of the longest substring starting from $S[i]$ that matches a prefix of $S$.
+Take $S = \texttt{abacabad}$. $Z[i]$ is the longest prefix of $S$ that also occurs starting at index $i$. $Z[0]$ stays $0$.
 
-#### Iteration #1
+| $i$ | Comparison | $Z[i]$ | Window |
+| --- | --- | --- | --- |
+| 1 | `b` does not match `a` | 0 | unchanged |
+| 2 | `a` matches `a`, then `c` does not match `b` | 1 | $l = 2$, $r = 2$ |
+| 3 | `c` does not match `a` | 0 | unchanged |
+| 4 | `aba` matches the prefix, then `d` does not match `c` | 3 | $l = 4$, $r = 6$ |
+| 5 | Inside the window. $k = 1$ and $Z[1] = 0$, which ends before $r$ | 0 | unchanged |
+| 6 | Inside the window. $k = 2$ and $Z[2] = 1$, which reaches $r$. The next character `d` does not match `b` | 1 | unchanged |
+| 7 | `d` does not match `a` | 0 | unchanged |
 
-- $ i = 1 $ is greater than $ r $, so we need to compare from $S[1]$ onwards.
-- We compare $S[1]$ with $S[0]$ and find no match (because 'b' ≠ 'a').
-- Thus, $ Z[1] = 0 $, and $ l $ and $ r $ remain unchanged.
+The Z-array is $[0, 0, 1, 0, 3, 0, 1, 0]$.
 
-#### Iteration #2
-
-- $ i = 2 $ is greater than $ r $.
-- We start comparing from $S[2]$ onwards. $S[2]$ matches $S[0]$, $S[3]$ matches $S[1]$, but $S[4]$ does not match $S[2]$.
-- So, $ Z[2] = 2 $, $ l = 2 $, and $ r = 3 $.
-
-#### Iteration #3
-
-- $ i = 3 $ is equal to $ r $. Here, $ k = i - l = 3 - 2 = 1 $.
-- Since $ Z[1] = 0 $, $ Z[3] = 0 $. No need to adjust $ l $ and $ r $.
-
-#### Iteration #4
-
-- $ i = 4 $ is greater than $ r $.
-- Compare $S[4]$ onwards. $S[4]$ matches $S[0]$, but $S[5]$ does not match $S[1]$.
-- So, $ Z[4] = 1 $, $ l = 4 $, and $ r = 4 $.
-
-#### Iteration #5
-
-- $ i = 5 $ is greater than $ r $.
-- Compare $S[5]$ onwards. $S[5]$ matches $S[0]$, $S[6]$ matches $S[1]$, $S[7]$ matches $S[2]$, but the string ends there.
-- So, $ Z[5] = 3 $, $ l = 5 $, and $ r = 7 $.
-
-#### Iteration #6
-
-- $ i = 6 $ is within the bounds of $ l $ and $ r $. Here, $ k = i - l = 6 - 5 = 1 $.
-- $ Z[6] = Z[1] = 0 $ because $ Z[1] < r - i + 1 $.
-
-#### Iteration #7
-
-- $ i = 7 $ is also within the bounds. Here, $ k = i - l = 7 - 5 = 2 $.
-- $ Z[7] = Z[2] = 2 $ because $ Z[2] < r - i + 1 $.
-
-The final Z-array is $[0, 0, 2, 0, 1, 3, 0, 2]$.
-
-- **Z[2] = 2**: "ab" at index 2 matches the prefix "ab".
-- **Z[4] = 1**: "a" at index 4 matches the prefix "a".
-- **Z[5] = 3**: "aba" at index 5 matches the prefix "aba".
-- **Z[7] = 2**: "ad" at index 7 does not match any prefix since it's at the string's end, but shows the character match count.
+- **Z[2] = 1**: `a` at index 2 matches the prefix `a`.
+- **Z[4] = 3**: `aba` at index 4 matches the prefix `aba`.
+- **Z[6] = 1**: `a` at index 6 matches the prefix `a`.
 
 ### Complexity Analysis
 
@@ -104,7 +74,7 @@ Since the string has been cyclically shifted we have to basically check if goal 
 
 In z-algorithm we create an initial array known as _z-array_ which stores the length of longest prefix substring that occurs in our string.
 
-The Z array, at each index, stores the length of the longest substring starting the string till the index, matching the prefix (starting characters) of the string.
+$Z[i]$ stores the length of the longest substring starting at index $i$ that matches a prefix of the string.
 
 The Z algorithm uses previous values from certain intervals to match with prefix string, to speed up its execution, and these values are used based on the current window. We check whether it is possible to have a string greater than the maximum length inside the current window. If it is not possible, we skip the calculation for the remaining values inside the window.
 
@@ -114,11 +84,9 @@ $$String$$ = $$abcde$$
 
 $$Pattern = bcdea$$
 
-$$New String$$ = $$abcde\$bcdeabcdea$$
+The code below builds $\texttt{bcdea\$abcdeabcde}$: the goal, then a separator, then $s + s$.
 
-$$\text{Z-array} = 0000000000400001$$
-
-As we know what the goal's length is, and it's in our z-array, therefore we've found the pattern.
+Its Z-array is $[0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 4, 0, 0, 0]$. The value $5$ is $\text{len(goal)}$, so `bcdea` occurs inside `abcdeabcde`.
 
 <Tabs>
 <TabItem value="py" label="Python">

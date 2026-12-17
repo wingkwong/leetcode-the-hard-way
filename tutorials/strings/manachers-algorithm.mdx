@@ -30,7 +30,7 @@ Before we start let's some terminology clear:
 
   Mirror index depends on the center taken and on computing it comes out to be exactly $\boxed{mirror = 2 * c - index}$, where $c$ is the center index. It is applicable in both cases where index is left and right of the center.
 
-  The final length to be returned is the normal length is simply $\boxed{2 * pLength + center}$
+  The full length, counting the center, is $\boxed{2 \cdot pLength + 1}$.
 
 Let's walk you through the algorithm along to better develop the intuition behind it, using a common example.
 
@@ -268,7 +268,7 @@ Thus inorder to mitiagate that, we decrement the `pLength` at odd values (when c
 ```py
 class Solution:
     def longestPalindrome(self, s: str) -> str:
-        if s is "": return ""
+        if s == "": return ""
         string = ""
 
         # convert odd/even strings to odd
@@ -344,7 +344,7 @@ In order to get to the largest possible palindrome, we go from right to left. Fi
 ```py
 class Solution:
     def shortestPalindrome(self, s: str) -> str:
-        if s is "": return ""
+        if s == "": return ""
         string = ""
 
         # convert odd / even strings to odd

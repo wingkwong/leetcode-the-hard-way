@@ -19,7 +19,7 @@ The algorithm works by maintaining a priority queue of unvisited nodes, where th
 
 ## Implementation
 
-Let $$dist[u]$$ be the distance / cost / weight to reach node $$u$$. Initially, we use a priority queue to maintain the pair $$p$$ where $$p.first$$ is the node and $$p.second$$ is the cost. We set the distance from source to source is $$0$$ with $$0$$ cost and push the starting point to the priority queue.
+Let $$dist[u]$$ be the distance to reach node $$u$$. Set $$dist[start]$$ to $$0$$ and every other entry to infinity before you call this function. The priority queue stores pairs $$(cost, node)$$, with the smallest cost at the front. The queue orders by the first field, so the cost has to come first.
 
 The first run, the vertex is the source node. We remove it and check its neighbors. If the distance to the neighbor is greater than the current distance plus the cost, then it means a shorter path is found. Hence, we update it and push it to the priority queue for further process.
 
@@ -33,14 +33,14 @@ template<typename T_pair, typename T_vector>
 void dijkstra(T_pair &g, T_vector &dist, int start) {
   priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq;
   dist[start] = 0;
-  pq.push({start, 0});
+  pq.push({0, start});
   while (!pq.empty()) {
-    auto [u_node, u_cost] = pq.top(); pq.pop();
+    auto [u_cost, u_node] = pq.top(); pq.pop();
     if (u_cost > dist[u_node]) continue;
     for (auto [v_node, v_cost] : g[u_node]) {
       if (dist[v_node] > dist[u_node] + v_cost) {
         dist[v_node] = dist[u_node] + v_cost;
-        pq.push({v_node, dist[v_node]});
+        pq.push({dist[v_node], v_node});
       }
     }
   }

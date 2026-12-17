@@ -1,6 +1,6 @@
 ---
 title: 'Introduction'
-description: 'Introduction and overview of sorting'
+description: 'Sorting puts items in order. Call the built-in sort unless the problem asks you to write one.'
 hide_table_of_contents: false
 sidebar_position: 1
 keywords:
@@ -14,49 +14,104 @@ keywords:
 
 ## Overview
 
-Sorting refers to rearranging elements in a specific order. The most common order is either ascending or descending. There are a lot of algorithms to sort the array with different time complexity.
+Sorting rearranges items into an order. The usual order is smallest to largest.
 
-In C++, if define a static array of N elements of type int such as $$a[4]$$ you can sort like as below where $$N$$ is the number of elements to be sorted.
-
-```cpp
-sort(a, a + N);
+```text
+before: [3, 1, 2]
+after:  [1, 2, 3]
 ```
 
-If you want to sort for a specific range $$[x, y)$$, then use
+On LeetCode, call the language's sort. It runs in $$O(n \log n)$$ for typical inputs, which is fast enough unless the problem forbids it or $$n$$ is huge. The later pages in this section show how those algorithms work. Read them when a problem asks you to implement a sort, or when you want to know why the built-in one is fast.
 
-```cpp
-sort(a + x, a + y);
+<Tabs>
+<TabItem value="py" label="Python">
+
+```py
+a = [3, 1, 2]
+a.sort()                 # a is now [1, 2, 3]
+b = sorted(a, reverse=True)  # a new list, largest first
 ```
 
-For dynamic array, we do in such way
+`sort()` changes the list you already have. `sorted()` returns a new list and leaves the old one alone.
+
+</TabItem>
+
+<TabItem value="cpp" label="C++">
 
 ```cpp
-sort(a.begin(), a.end());
-```
+sort(a.begin(), a.end());                 // smallest to largest
+sort(a.begin(), a.end(), greater<int>()); // largest to smallest
 
-If you want to sort for a specific range $$[x, y)$$, then use
-
-```cpp
+// sort only the half-open range [x, y)
 sort(a.begin() + x, a.begin() + y);
 ```
 
-To sort in an decreasing order,
+For a plain array `int a[N]`, the same call is `sort(a, a + N)`.
 
-```cpp
-sort(a.begin(), a.end(), greater<int>());
+</TabItem>
+
+<TabItem value="java" label="Java">
+
+```java
+Arrays.sort(a); // smallest to largest
+
+Integer[] b = {3, 1, 2};
+Arrays.sort(b, Collections.reverseOrder()); // largest to smallest
 ```
 
-By default, `sort()` sorts the elements in the range $$[x, y)$$ into ascending order. If the container includes pairs, tuples or array\<int, N>, it first sorts the first element, then the second element if there is a tie and so on. For example, the following comparator is same as `sort(a.begin(), a.end());`.
+`Arrays.sort` on `int[]` cannot take a custom order. Box the values as `Integer` when you need one.
+
+</TabItem>
+</Tabs>
+
+## Ties
+
+If each item has several fields, the default sort uses the first field, then the next field only when the first field ties.
+
+```text
+[[2, 9], [1, 5], [2, 3]]
+sorted: [[1, 5], [2, 3], [2, 9]]
+```
+
+`[2, 9]` and `[2, 3]` share a first value, so the second value decides. $$3$$ comes before $$9$$.
+
+Pass a comparison when you want a different rule, for example "sort by the second value":
+
+<Tabs>
+<TabItem value="py" label="Python">
+
+```py
+classes = [[10, 23], [20, 20], [15, 12]]
+# each row is [boys, girls]. Sort by girls, then by boys.
+classes.sort(key=lambda row: (row[1], row[0]))
+```
+
+</TabItem>
+
+<TabItem value="cpp" label="C++">
 
 ```cpp
-sort(a.begin(), a.end(), [&](const array<int, 3>& x, const array<int, 3>& y) {
-    return (
-        (x[0] < y[0]) ||
-        (x[0] == y[0] && x[1] < y[1]) ||
-        (x[0] == y[0] && x[1] == y[1] || x[2] < y[2])
-    );
+sort(a.begin(), a.end(), [](const array<int, 2>& x, const array<int, 2>& y) {
+    if (x[1] != y[1]) return x[1] < y[1];
+    return x[0] < y[0];
 });
 ```
+
+</TabItem>
+
+<TabItem value="java" label="Java">
+
+```java
+Arrays.sort(rows, (x, y) -> {
+    if (x[1] != y[1]) return Integer.compare(x[1], y[1]);
+    return Integer.compare(x[0], y[0]);
+});
+```
+
+</TabItem>
+</Tabs>
+
+The pages after this one start with bubble sort, selection sort, and insertion sort. Those are the easiest to trace by hand. Merge sort and quick sort are the ones behind the $$O(n \log n)$$ bound.
 
 export const suggestedProblems = [
   {

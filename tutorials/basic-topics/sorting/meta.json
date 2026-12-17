@@ -4,16 +4,16 @@
   "pages": [
     "introduction",
     "bubble-sort",
-    "bucket-sort",
-    "counting-sort",
-    "cyclic-sort",
-    "heap-sort",
+    "selection-sort",
     "insertion-sort",
     "merge-sort",
     "quick-sort",
+    "heap-sort",
+    "counting-sort",
     "radix-sort",
-    "selection-sort",
+    "bucket-sort",
     "shell-sort",
-    "tim-sort"
+    "tim-sort",
+    "cyclic-sort"
   ]
 }

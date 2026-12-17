@@ -1,34 +1,96 @@
 ---
 title: 'Linear Search'
-description: 'Linear search is a searching technique that works in a linear / sequential fashion. It traverses whole of the data structure and returns the position(s) where the value is found. If not found then it simple returns nothing.'
+description: 'Check the items one by one until you find the target or reach the end.'
 hide_table_of_contents: false
+keywords:
+  - leetcode
+  - tutorial
+  - linear search
 ---
 
 <TutorialCredits authors="@siddoinghisjob" />
 
 ## Overview
 
-Lets say we have a linear data structure - array, linked list - and we need to search for a certain element. We can use linear search here. In linear search we traverse the whole array and then while traversing we check for the particular item. If there's a match then we print that position(s).
+Linear search walks a list from the start and compares each item with the value you want.
 
-To elaborate there are three main steps in performing linear search
+It works on any list. The list does not have to be sorted. If the list is sorted, [binary search](/tutorials/basic-topics/binary-search/) is faster, but learn this scan first.
 
-1. Traverse the data structure, e.g. $a = [1, 2, 3, 4, 5]$
-2. Check for the required element while traversing, e.g. $a[i] == 3$
-3. Do something with the value at position $i$ or $a[i]$
+## Walk-through
 
-Here we can have three cases :
+Find $$7$$ in `[4, 1, 7, 3]`.
 
-- **Case I - Best Case** _When the element we are looking for is at index-0 i.e., first position:_<br/> In this case we can break the loop as soon as we find the element and as here that is the 0 index, we can break the loop on the 0 index itself. This results in $O(1)$ time complexity.
+| $$i$$ | `a[i]` | Decision |
+| --- | --- | --- |
+| $$0$$ | $$4$$ | not $$7$$, keep going |
+| $$1$$ | $$1$$ | not $$7$$, keep going |
+| $$2$$ | $$7$$ | found it, return $$2$$ |
 
-- **Case II - Average Case** _When the element we are looking for is at middle position i.e., length/2 index:_<br/> In this case we will have to traverse the data structure for the half of length. This means that the time complexity is $O(n)$.
+If the target is $$9$$, the loop ends with no match. Return "not found", often $$-1$$.
 
-- **Case III - Worst Case** _When the element we are looking for is at last index:_<br/> Here we have traverse the whole data structure. In this case the time complexity is $O(n)$.
+<Tabs>
+<TabItem value="py" label="Python">
+<SolutionAuthor name="@siddoinghisjob"/>
 
-## Example #1: [1295 - Find Numbers with Even Number of Digits](https://leetcode.com/problems/find-numbers-with-even-number-of-digits/)
+```py
+def linear_search(a, target):
+    for i in range(len(a)):
+        if a[i] == target:
+            return i
+    return -1
+```
 
-> Here we are given an array and we are required to find out the numbers that have even number of digits.
+</TabItem>
 
-We can think this problem as a linear search problem, where we are supposed to search for all the numbers that have `even` number of digits. Thats' it. Now to do so we will traverse the array and find the length of each number and check it for being even. To find the number of digits of a number, we will use some basic mathematical logic - we will take the number's log base $10$ and add one to it $i$.e., $log10 + 1$. And if even length numbers are found then we will simply increase the count of even digits by $1$.
+<TabItem value="cpp" label="C++">
+<SolutionAuthor name="@siddoinghisjob"/>
+
+```cpp
+int linearSearch(vector<int>& a, int target) {
+    for (int i = 0; i < a.size(); i++) {
+        if (a[i] == target) {
+            return i;
+        }
+    }
+    return -1;
+}
+```
+
+</TabItem>
+
+<TabItem value="java" label="Java">
+<SolutionAuthor name="@siddoinghisjob"/>
+
+```java
+int linearSearch(int[] a, int target) {
+    for (int i = 0; i < a.length; i++) {
+        if (a[i] == target) {
+            return i;
+        }
+    }
+    return -1;
+}
+```
+
+</TabItem>
+</Tabs>
+
+## How many steps
+
+- Best case: the target is at index $$0$$. You stop after one comparison. That is $$O(1)$$.
+- Worst case: the target is last, or it is missing. You compare all $$n$$ items. That is $$O(n)$$.
+- Average case: you often stop near the middle, after about $$n / 2$$ comparisons. $$n / 2$$ is still $$O(n)$$. Big O drops the constant $$1/2$$.
+
+## Example 1: [1295 - Find Numbers with Even Number of Digits](https://leetcode.com/problems/find-numbers-with-even-number-of-digits/)
+
+Count how many numbers in `nums` have an even number of digits. This is a scan: visit each number, count its digits, and add $$1$$ to the answer when that count is even.
+
+For a positive integer, the digit count is $$\lfloor \log_{10}(x) \rfloor + 1$$.
+
+- $$86$$: $$\log_{10}(86) \approx 1.93$$, plus $$1$$ is $$2.93$$, which becomes $$2$$ when stored as an integer.
+- $$100$$: $$\log_{10}(100) = 2$$, plus $$1$$ is $$3$$.
+
+This problem's numbers start at $$1$$, so we never call $$\log_{10}(0)$$.
 
 <Tabs>
 <TabItem value="cpp" label="C++">
@@ -38,12 +100,10 @@ We can think this problem as a linear search problem, where we are supposed to s
 class Solution {
 public:
     int findNumbers(vector<int>& nums) {
-        // initially the answer is zero
         int ans = 0;
         for (int i = 0; i < nums.size(); i++) {
-            // calculate the length of the number using log10 function
+            // digit count of a positive integer
             int len = log10(nums[i]) + 1;
-            // check whether len is an even number
             if (len % 2 == 0) {
                 ans++;
             }
@@ -56,13 +116,11 @@ public:
 </TabItem>
 </Tabs>
 
-## Example: [2089 - Find target Indices after sorting array](https://leetcode.com/problems/find-target-indices-after-sorting-array/)
+## Example 2: [2089 - Find Target Indices After Sorting Array](https://leetcode.com/problems/find-target-indices-after-sorting-array/)
 
-> You are given a 0-indexed integer array nums and a target element target.A target index is an index i such that nums[i] == target. Return a list of the target indices of nums after sorting nums in non-decreasing order. If there are no target indices, return an empty list. The returned list must be sorted in increasing order.
+Return every index where `nums[i] == target` after `nums` is sorted in non-decreasing order.
 
-If we sort this array using library sorting functions then this problem is reduced to a simple linear search question. Where we are supposed to search for the target. Thats' it. Now to do so we will create a vetor for storing the answers, and the run a for loop and traverse every element and check it. If found then we will add that index to the vector. Finally we will return the vector and its' done.
-
-This will take $O(nlogn)$ time complexity as we will be using sort function which takes $O(nlogn)$.
+Sort first, then scan. The scan is linear search. The sort costs $$O(n \log n)$$, and that dominates the $$O(n)$$ scan, so the whole solution is $$O(n \log n)$$.
 
 <Tabs>
 <TabItem value="cpp" label="C++">
@@ -72,15 +130,12 @@ This will take $O(nlogn)$ time complexity as we will be using sort function whic
 class Solution {
 public:
     vector<int> targetIndices(vector<int>& nums, int target) {
-        // sorting the vector using stl function
-        sort(nums.begin(),nums.end());
-        // vector to store the required indices
+        sort(nums.begin(), nums.end());
         vector<int> ans;
-        // linear searching to find the target
         for (int i = 0; i < nums.size(); i++) {
-             if (nums[i] == target) {
-                 ans.push_back(i);
-             }
+            if (nums[i] == target) {
+                ans.push_back(i);
+            }
         }
         return ans;
     }

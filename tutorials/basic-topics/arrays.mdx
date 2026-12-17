@@ -1,6 +1,6 @@
 ---
 title: 'Arrays'
-description: 'An array is a data structure consisting of a collection of elements.'
+description: 'A row of values, each stored at a numbered index that starts at 0.'
 hide_table_of_contents: false
 keywords:
   - leetcode
@@ -13,25 +13,33 @@ keywords:
 
 ## Overview
 
-Arrays are a common data structure used in many programming languages such as Python, C++, Java, and Javascript. They are used to store a collection of items and can be one-dimensional or multi-dimensional.
+An array stores values in order. Each slot has an index. The first index is $$0$$, not $$1$$.
 
-In the context of LeetCode, the term "array" can refer to different data structures in different languages, such as a List in Python, Array or Vector in C++, Array or ArrayList in Java, and Array in Javascript.
+Take five exam scores:
 
-Let's take a look at some examples of array:
+```text
+index:  0   1   2   3   4
+value: 86  76  67  98  95
+```
+
+- `scores[0]` is $$86$$, the first score.
+- `scores[2]` is $$67$$, the third score.
+- The length is $$5$$.
+- The last index is `length - 1`, which is $$4$$. `scores[5]` does not exist.
+
+On LeetCode, "array" means a Python `list`, a C++ `vector`, a Java array, or a JavaScript array. The index rule is the same in all of them.
 
 <Tabs>
 <TabItem value="py" label="Python">
 <SolutionAuthor name="@heiheihang"/>
 
 ```py
-scores_of_students = [86, 76, 67, 98, 95]
+scores = [86, 76, 67, 98, 95]
 
-boys_and_girls_of_classes = [[10,23], [20,20], [15,12], [13,16]]
+print(scores[0])   # 86
+print(len(scores)) # 5
 
-basketball_matches = [[0, 76, 86, 100],
-                       [56, 0, 87, 65],
-                       [65, 34, 0, 86],
-                       [72, 65, 78, 0]]
+scores[2] = 70     # replace 67 with 70
 ```
 
 </TabItem>
@@ -40,12 +48,12 @@ basketball_matches = [[0, 76, 86, 100],
 <SolutionAuthor name="@wkw"/>
 
 ```cpp
-vector<int> scores_of_students = {86, 76, 67, 98, 95};
-vector<vector<int>> boys_and_girls_of_classes = {{10,23}, {20,20}, {15,12}, {13,16}};
-vector<vector<int>> basketball_matches = {{0, 76, 86, 100},
-                                          {56, 0, 87, 65},
-                                          {65, 34, 0, 86},
-                                          {72, 65, 78, 0}};
+vector<int> scores = {86, 76, 67, 98, 95};
+
+cout << scores[0] << endl;      // 86
+cout << scores.size() << endl;  // 5
+
+scores[2] = 70;                 // replace 67 with 70
 ```
 
 </TabItem>
@@ -54,46 +62,28 @@ vector<vector<int>> basketball_matches = {{0, 76, 86, 100},
 <SolutionAuthor name="@wkw"/>
 
 ```java
-int[] scores_of_students = {86, 76, 67, 98, 95};
-int[][] boys_and_girls_of_classes = {{10,23}, {20,20}, {15,12}, {13,16}};
-int[][] basketball_matches = {{0, 76, 86, 100},
-                              {56, 0, 87, 65},
-                              {65, 34, 0, 86},
-                              {72, 65, 78, 0}};
+int[] scores = {86, 76, 67, 98, 95};
+
+System.out.println(scores[0]);      // 86
+System.out.println(scores.length);  // 5
+
+scores[2] = 70;                     // replace 67 with 70
 ```
 
 </TabItem>
 </Tabs>
 
-We have 3 types of arrays.
+## Walk every value
 
-> The syntax that we are using is Python, please refer to your own language of preference if needed.
-
-`scores_of_students`: This array is an 1-d array containing the scores of each student. We can perform the following operations to obtain different information of the scores:
-
-- `max(scores_of_students)`: returns the highest score in the array, which is 98 in this case
-- `min(scores_of_students)`: returns the lowest score in the array, which is 67 in this case
-- `sum(scores_of_students)`: returns the sum of score in the array, which is 422 in this case
-- `scores_of_students.sort()`: sort the scores in order, which is `[67, 76, 86, 95, 98`] in this case. Note that it is preferred to use the pre-built sorting function when you are solving a problem NOT TARGETED to teach you sorting. It will speed up your learning.
-
-`boys_and_girls_of_classes`: This array is a 2-d array containing the number of boys and girls of each class. For example, the first class has 10 boys and 23 girls. We can access the number of girls in the 3rd class with `boys_and_girls_of_classes[2][1]` . This is useful to obtain specific information. Let's take a look at several operations on this 2-d array:
-
-- `boys_and_girls_of_classes.sort()`: We have two elements in each entry this time. In `python` the pre-built `sort()` sorts by the first element, then the second element, then the third (if it exists) etc...
-- `boys_and_girls_of_classes.sort(key = lambda Class : Class[1])`: We can use the `key` parameter to change the `sort()` behaviour. We declare that we want to look at the number of girls **FIRST** in each `Class` in this case. There are more advanced application of `sort`, and we will learn them in harder problems.
-- `list(map(lambda Class: Class[0] + Class[1], boys_and_girls_of_classes))`: This returns the list of the class size of each size. It is useful if we want to know the total number of students in each class.
-
-`basketball_matches` : This array is a 2-d array, but it is special that its dimension is `n x n` . These arrays (or better, matrices) usually have a special meaning. In this case, we have the scores of each team competing with each other. For example, team 1 vs team 2 has the score of `76 - 56` . We will use for-loops to iterate these arrays.
+Use the index when you also need the position. Use the value alone when you do not.
 
 <Tabs>
 <TabItem value="py" label="Python">
 <SolutionAuthor name="@heiheihang"/>
 
 ```py
-for i in range(len(basketball_matches)):
-    for j in range(len(basketball_matches[0])):
-        print("Team " + str(i) + " " + basketball_matches[i][j])
-        print("Against")
-        print("Team " + str(j) + " " + basketball_matches[j][i])
+for i in range(len(scores)):
+    print(i, scores[i])
 ```
 
 </TabItem>
@@ -102,11 +92,63 @@ for i in range(len(basketball_matches)):
 <SolutionAuthor name="@wkw"/>
 
 ```cpp
-for (int i = 0; i < basketball_matches.size(); i++) {
-    for (int j = 0; j < basketball_matches[0].size(); j++) {
-        cout << "Team " << i << " " << basketball_matches[i][j] << endl;
-        cout << "Against" << endl;
-        cout << "Team " << j << " " << basketball_matches[j][i] << endl;
+for (int i = 0; i < scores.size(); i++) {
+    cout << i << " " << scores[i] << endl;
+}
+```
+
+</TabItem>
+
+<TabItem value="java" label="Java">
+<SolutionAuthor name="@wkw"/>
+
+```java
+for (int i = 0; i < scores.length; i++) {
+    System.out.println(i + " " + scores[i]);
+}
+```
+
+</TabItem>
+</Tabs>
+
+## Two dimensions
+
+A 2D array is an array whose items are arrays. Think of a table. The first index picks the row. The second index picks the column inside that row. Both still start at $$0$$.
+
+```text
+classes = [[10, 23], [20, 20], [15, 12]]
+```
+
+Each row is `[boys, girls]`.
+
+- `classes[0]` is `[10, 23]`, the first class.
+- `classes[2][1]` is $$12$$: row $$2$$ (the third class), column $$1$$ (girls).
+
+To visit every cell, use one loop for the rows and one loop for the columns.
+
+<Tabs>
+<TabItem value="py" label="Python">
+<SolutionAuthor name="@heiheihang"/>
+
+```py
+classes = [[10, 23], [20, 20], [15, 12]]
+
+for row in range(len(classes)):
+    for col in range(len(classes[row])):
+        print(row, col, classes[row][col])
+```
+
+</TabItem>
+
+<TabItem value="cpp" label="C++">
+<SolutionAuthor name="@wkw"/>
+
+```cpp
+vector<vector<int>> classes = {{10, 23}, {20, 20}, {15, 12}};
+
+for (int row = 0; row < classes.size(); row++) {
+    for (int col = 0; col < classes[row].size(); col++) {
+        cout << row << " " << col << " " << classes[row][col] << endl;
     }
 }
 ```
@@ -117,11 +159,11 @@ for (int i = 0; i < basketball_matches.size(); i++) {
 <SolutionAuthor name="@wkw"/>
 
 ```java
-for (int i = 0; i < basketball_matches.length; i++) {
-    for (int j = 0; j < basketball_matches[0].length; j++) {
-        System.out.println("Team " + i + " " + basketball_matches[i][j]);
-        System.out.println("Against");
-        System.out.println("Team " + j + " " + basketball_matches[j][i]);
+int[][] classes = {{10, 23}, {20, 20}, {15, 12}};
+
+for (int row = 0; row < classes.length; row++) {
+    for (int col = 0; col < classes[row].length; col++) {
+        System.out.println(row + " " + col + " " + classes[row][col]);
     }
 }
 ```
@@ -129,16 +171,17 @@ for (int i = 0; i < basketball_matches.length; i++) {
 </TabItem>
 </Tabs>
 
-### Complexity
+Languages also give you helpers such as max, min, sum, and sort. Use those helpers unless the problem is asking you to write that algorithm yourself.
 
-| Operation | Complexity | Explanation |
+## How fast each operation is
+
+| Operation | Complexity | What actually happens |
 | --- | --- | --- |
-| Look-up (Access) | $$O(1)$$ | When we do `array[1]`, the program can instantly find the value stored at the first location. |
-| Add | $$O(1)$$ | More accurately this is amortised O(1). When we add to the end of the array, it only takes constant time. |
-| Pop | $$O(1)$$ | When we remove the last element of the array, it takes constant time. |
-| Insert | $$O(N)$$ | When we insert an element to the middle of the array, it takes O(N) time. The whole array needs to be restructured to accommodate the new element. |
-| Remove | $$O(N)$$ | When we remove an element in the middle of the array, it takes O(N) time. The whole array needs to be restructured to replace the missing gap of the replaced element. |
-| Len | $$O(1)$$ | This may seem like to be O(N) as we have to go through the whole array to check its length. However, checking the length of an array in many languages should be pre-computed in their data structures, so it only takes constant time. |
+| Read or write `a[i]` | $$O(1)$$ | The index tells the program exactly which slot to open. `a[1]` is the second item, not the first. |
+| Length | $$O(1)$$ | The length is stored with the array. You do not walk the array to count it. |
+| Add at the end | $$O(1)$$ on average | Appending does not move the other items. Once in a while the array is full and must be copied into a bigger block. That copy is rare, so we still call append constant time. |
+| Remove the last item | $$O(1)$$ | Nothing after it has to move. |
+| Insert or remove in the middle | $$O(n)$$ | Every item after that spot shifts by one position. |
 
 export const suggestedProblems = [
   {

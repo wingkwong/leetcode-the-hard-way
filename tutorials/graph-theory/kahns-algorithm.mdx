@@ -41,7 +41,7 @@ T_vector kahn(int n, T_vector_vector &edges){
     vector<int> ordering, indegree(n, 0);
     vector<vector<int> > g(n);
     for (auto e : edges) {
-      --e[0], --e[1];
+      // e = {from, to}, nodes are 0-based. from must come before to.
       indegree[e[1]]++;
       g[e[0]].push_back(e[1]);
     }
@@ -61,7 +61,6 @@ T_vector kahn(int n, T_vector_vector &edges){
       }
     }
     if (visited != n) return T_vector{};
-    reverse(ordering.begin(), ordering.end());
     return ordering;
 }
 ```

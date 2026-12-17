@@ -33,7 +33,7 @@ In real life, we may use graphs. Let's say we have six people:
 and we are also given a list of friends.
 
 ```
-[["Alice", Bob"], ["Cathy", "Danny"], ["Alice", "Cathy"], ["Ethan", "Fiona"]]
+[["Alice", "Bob"], ["Cathy", "Danny"], ["Alice", "Cathy"], ["Ethan", "Fiona"]]
 ```
 
 Here, we know that:

@@ -1,0 +1,167 @@
+---
+title: 'Brute Force'
+description: 'Try every allowed answer first. Make it faster only after it is correct.'
+hide_table_of_contents: false
+keywords:
+  - leetcode
+  - tutorial
+  - brute force
+---
+
+<TutorialCredits authors="@wkw"/>
+
+## Overview
+
+Brute force means you try every possibility the problem allows. The code is usually one loop, or a loop inside a loop. You are not looking for a shortcut yet.
+
+Use it in this order:
+
+1. Read the statement and the examples until you can compute one example by hand.
+2. Write the loops that repeat that hand calculation.
+3. Check the sample inputs.
+4. Look at the constraints. If the loops are too slow, replace the repeated work with a faster idea.
+
+A slow correct answer is a good first draft. It is a bad final answer when $$n$$ is large. The [time complexity](/tutorials/basic-topics/time-complexity/) page tells you which sizes survive which loops.
+
+## Example 1: [1480 - Running Sum of 1d Array](https://leetcode.com/problems/running-sum-of-1d-array/)
+
+`runningSum[i]` is the sum of `nums[0]` through `nums[i]`.
+
+```text
+nums = [1, 2, 3, 4]
+```
+
+| $$i$$ | Add | `runningSum[i]` |
+| --- | --- | --- |
+| $$0$$ | $$1$$ | $$1$$ |
+| $$1$$ | $$1 + 2$$ | $$3$$ |
+| $$2$$ | $$1 + 2 + 3$$ | $$6$$ |
+| $$3$$ | $$1 + 2 + 3 + 4$$ | $$10$$ |
+
+The direct code repeats that addition from scratch for every $$i$$. Two loops make it $$O(n^2)$$. It is correct. It also adds $$1$$ four times. [Prefix sum](/tutorials/basic-topics/prefix-sum/) keeps a running total so each item is added once.
+
+<Tabs>
+<TabItem value="py" label="Python">
+<SolutionAuthor name="@wkw"/>
+
+```py
+class Solution:
+    def runningSum(self, nums: List[int]) -> List[int]:
+        n = len(nums)
+        ans = [0] * n
+        for i in range(n):
+            total = 0
+            for j in range(i + 1):
+                total += nums[j]
+            ans[i] = total
+        return ans
+```
+
+</TabItem>
+
+<TabItem value="cpp" label="C++">
+<SolutionAuthor name="@wkw"/>
+
+```cpp
+class Solution {
+public:
+    vector<int> runningSum(vector<int>& nums) {
+        int n = nums.size();
+        vector<int> ans(n);
+        for (int i = 0; i < n; i++) {
+            int sum = 0;
+            for (int j = 0; j <= i; j++) {
+                sum += nums[j];
+            }
+            ans[i] = sum;
+        }
+        return ans;
+    }
+};
+```
+
+</TabItem>
+</Tabs>
+
+## Example 2: [2006 - Count Number of Pairs With Absolute Difference K](https://leetcode.com/problems/count-number-of-pairs-with-absolute-difference-k/)
+
+Count pairs $$(i, j)$$ with $$i < j$$ and $$|\text{nums}[i] - \text{nums}[j]| = k$$. The absolute value $$|x|$$ is $$x$$ when $$x \ge 0$$, and $$-x$$ when $$x < 0$$.
+
+```text
+nums = [1, 2, 2, 1], k = 1
+```
+
+Check each pair once by starting the inner loop at $$i + 1$$:
+
+| Pair | Absolute difference | Count it? |
+| --- | --- | --- |
+| $$1, 2$$ | $$1$$ | yes |
+| $$1, 2$$ | $$1$$ | yes |
+| $$1, 1$$ | $$0$$ | no |
+| $$2, 2$$ | $$0$$ | no |
+| $$2, 1$$ | $$1$$ | yes |
+| $$2, 1$$ | $$1$$ | yes |
+
+The answer is $$4$$. Every pair is checked, so this is $$O(n^2)$$. A counting array or a [sliding window](/tutorials/basic-topics/sliding-window/) can do the same count with less repeated work when $$n$$ is large.
+
+<Tabs>
+<TabItem value="py" label="Python">
+<SolutionAuthor name="@wkw"/>
+
+```py
+class Solution:
+    def countKDifference(self, nums: List[int], k: int) -> int:
+        ans = 0
+        for i in range(len(nums)):
+            for j in range(i + 1, len(nums)):
+                if abs(nums[i] - nums[j]) == k:
+                    ans += 1
+        return ans
+```
+
+</TabItem>
+
+<TabItem value="cpp" label="C++">
+<SolutionAuthor name="@wkw"/>
+
+```cpp
+class Solution {
+public:
+    int countKDifference(vector<int>& nums, int k) {
+        int n = nums.size(), ans = 0;
+        for (int i = 0; i < n; i++) {
+            for (int j = i + 1; j < n; j++) {
+                if (abs(nums[i] - nums[j]) == k) {
+                    ans += 1;
+                }
+            }
+        }
+        return ans;
+    }
+};
+```
+
+</TabItem>
+</Tabs>
+
+## When the draft is enough
+
+If the constraints say $$n \le 100$$, an $$O(n^2)$$ pair check is fine. If they say $$n \le 10^5$$, keep the brute-force version only as a way to understand the samples, then replace it.
+
+export const suggestedProblems = [
+  {
+    problemName: '1480 - Running Sum of 1d Array',
+    difficulty: 'Easy',
+    leetCodeLink: 'https://leetcode.com/problems/running-sum-of-1d-array/',
+    solutionLink: '../../solutions/1400-1499/running-sum-of-1d-array-easy',
+  },
+  {
+    problemName: '2006 - Count Number of Pairs With Absolute Difference K',
+    difficulty: 'Easy',
+    leetCodeLink:
+      'https://leetcode.com/problems/count-number-of-pairs-with-absolute-difference-k/',
+    solutionLink: '',
+  },
+];
+
+<Table title="Suggested Problems" data={suggestedProblems} />

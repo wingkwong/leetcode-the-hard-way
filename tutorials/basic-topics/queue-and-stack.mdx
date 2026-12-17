@@ -1,6 +1,6 @@
 ---
 title: 'Queue & Stack'
-description: 'Stack is the data structure The first item that comes in will be the first to go out.'
+description: 'A stack takes the newest item first. A queue takes the oldest item first.'
 hide_table_of_contents: false
 keywords:
   - leetcode
@@ -12,197 +12,140 @@ keywords:
 
 <TutorialCredits authors="@heiheihang" />
 
-### Stack
+## Overview
 
-Stack is the data structure The first item that comes in will be the first to go out. Let's look at this question ([LeetCode Link](https://leetcode.com/problems/valid-parentheses/))
+Both structures store items in a line. They differ in which end you remove from.
 
-> Given a string `s` containing just the characters `'('`, `')'`, `'{'`, `'}'`, `'['` and `']'`, determine if the input string is valid.
->
-> An input string is valid if:
->
-> 1. Open brackets must be closed by the same type of brackets.
-> 2. Open brackets must be closed in the correct order.
-> 3. Every close bracket has a corresponding open bracket of the same type.
+- A **stack** is last in, first out. The last item you put on is the first item you take off. A stack of plates works this way.
+- A **queue** is first in, first out. The first item you put in is the first item you take out. A line at a shop works this way.
 
-To validate a string of parentheses is valid, we must have a corresponding opening bracket when we see a closing bracket. Lets look at some examples:
+## Stack
 
-```python
-valid_string_1 = "([])"
+Two operations matter:
+
+- `push` puts an item on top.
+- `pop` removes the current top.
+
+```text
+push 1    top is 1
+push 2    top is 2
+push 3    top is 3
+pop       returns 3, top is 2
+pop       returns 2, top is 1
 ```
 
-We can process the string in the following way:
+You only look at the top. You do not pull an item out from the middle.
 
-```python
-#1st character from valid_string_1
-valid_string_1_step_1 = ["("]
-```
+### Valid parentheses
 
-We have the first character first. We do not need to do anything if it is an opening bracket.
+[20. Valid Parentheses](https://leetcode.com/problems/valid-parentheses/) asks whether every `'('`, `'['`, and `'{'` is closed by the matching bracket, in the right order.
 
-```python
-#2nd character from valid_string_1
-valid_string_1_step_2 = ["(", "["]
-```
+A closing bracket must match the opening bracket that is still waiting, and that waiting bracket is the one you saw most recently. That is the top of a stack.
 
-We have the second character now. Again, we do not need to do anything if it is an opening bracket.
+Walk `"([])"`:
 
-```python
-#3rd character from valid_string_1
-valid_string_1_step_3a = ["(", "[", "]"]
-```
+| Character | Stack after the step | Why |
+| --- | --- | --- |
+| `(` | `['(']` | An opening bracket waits on the stack. |
+| `[` | `['(', '[']` | Another opening bracket waits. |
+| `]` | `['(']` | `]` matches the top `[`, so pop it. |
+| `)` | `[]` | `)` matches the top `(`, so pop it. |
 
-Here, we see a matching pair `"["` and `"]"`, so we can cancel them out.
+The string is finished and the stack is empty, so every opener found its closer.
 
-```python
-#3rd character from valid_string_1 (removing valid pair)
-valid_string_1_step_3b = ["("]
-```
+Walk `"[()}"`:
 
-We have removed the two last seen elements form the stack.
+| Character | Stack after the step | Why |
+| --- | --- | --- |
+| `[` | `['[']` | Wait. |
+| `(` | `['[', '(']` | Wait. |
+| `)` | `['[']` | `)` matches `(`. Pop. |
+| `}` | stop | The top is `[`, and `}` does not match `[`. |
 
-```python
-#4th character from valid_string_1 (after removing 2nd and 3rd)
-valid_string_1_step_4a = ["(", ")"]
-```
-
-After adding the fourth character, we see a matching pair between the 1st character and the 4th character. We can remove it now.
-
-```python
-#4th character from valid_string_1 (after removing 1st and 4th)
-valid_string_1_step_4a = []
-```
-
-With no more character to process and with an empty stack, we know that there are no remaining opening and closing brackets. Hence, we can validate this string.
-
-Now let's look at a counter example:
-
-```python
-invalid_string_1 = "[()}"
-```
-
-Similar to the scenario above, we can skip the first two characters and have:
-
-```python
-invalid_string_1_step3a = ["[", "(", ")"]
-```
-
-We see a matching pair in the 2nd character and the 3rd character, so we can remove them.
-
-```python
-invalid_string_1_step3b = ["["]
-```
-
-Now we look at the 4th character:
-
-```python
-invalid_string_1_step4 = ["[", "}"]
-```
-
-We have a closing bracket, and it is not matching its corresponding opening bracket (`"{"`), so we know that this string is invalid.
-
-Are you able to code the solution out after looking at these two examples?
+Return false as soon as a closer does not match the top. Also return false if a closer arrives when the stack is empty, or if openers are still left at the end.
 
 ```python
 class Solution:
     def isValid(self, s: str) -> bool:
-
-        #we use a stack to keep track of brackets
         stack = []
-
-        #iterate the characters in the string
         for c in s:
-
-            #we store the character in the stack if it is an opening bracket
-            if(c == "(" or c == "[" or c == "{"):
+            if c == "(" or c == "[" or c == "{":
                 stack.append(c)
-
-            #we check if there is a matching opening bracket
-            #when we see a closing bracket
-            elif(c == ")"):
-                if(len(stack) == 0 or stack[-1] != "("):
+            elif c == ")":
+                if len(stack) == 0 or stack[-1] != "(":
                     return False
-                else:
-                    stack.pop()
-
-            #we check if there is a matching opening bracket
-            #when we see a closing bracket
-            elif(c == "]"):
-                if(len(stack) == 0 or stack[-1] != "["):
+                stack.pop()
+            elif c == "]":
+                if len(stack) == 0 or stack[-1] != "[":
                     return False
-                else:
-                    stack.pop()
-
-            #we check if there is a matching opening bracket
-            #when we see a closing bracket
-            elif(c == "}"):
-                if(len(stack) == 0 or stack[-1] != "{"):
+                stack.pop()
+            elif c == "}":
+                if len(stack) == 0 or stack[-1] != "{":
                     return False
-                else:
-                    stack.pop()
-
-        #if the stack is not empty, there are some unmatched opening brackets
-        #this suggests it is not valid
-        if(len(stack) != 0):
-            return False
-        return True
+                stack.pop()
+        # leftover openers were never closed
+        return len(stack) == 0
 ```
 
-### Queue
+`stack[-1]` is the top. `append` is push. `pop()` with no index removes the top.
 
-Queue is the data structure that is First-In-First-Out. The first person who enters the queue should be the first person to leave the queue.
+## Queue
 
-We can look at the following problem ([LeetCode Link](https://leetcode.com/problems/time-needed-to-buy-tickets/))
+Two operations matter:
 
-As the problem statement and examples are quite long, we kindly ask you to read them on LeetCode.
+- `enqueue` adds an item at the back.
+- `dequeue` removes the item at the front.
 
-To implement a Queue, we must have a data structure that handles adding element on the left in $$O(1)$$ \_\_ time. These are the options in different languages:
+```text
+enqueue A    front is A
+enqueue B    front is still A, back is B
+enqueue C    front is still A, back is C
+dequeue      returns A, front is now B
+```
 
-- Python: `queue = deque([]) # queue.appendleft(x) , queue.pop()`
-- C++: `queue<int> q; // q.push(x), q.pop()`
-
-We can use these data structures to simulate this problem
+In Python, `collections.deque` does both ends in $$O(1)$$. `append` joins the back. `popleft` leaves from the front.
 
 ```python
+from collections import deque
+
+queue = deque()
+queue.append("A")
+queue.append("B")
+queue.append("C")
+queue.popleft()  # "A"
+```
+
+In C++, `queue<int>` uses `push` for the back and `pop` for the front. `front()` reads the front without removing it.
+
+### Time needed to buy tickets
+
+[2073. Time Needed to Buy Tickets](https://leetcode.com/problems/time-needed-to-buy-tickets/) is a line of people. Each second, the person at the front buys one ticket. If they still need more tickets, they go to the back. You return the time when person `k` has finished.
+
+That is a queue. The front buys, then maybe rejoins at the back.
+
+```python
+from collections import deque
+
 class Solution:
     def timeRequiredToBuy(self, tickets: List[int], k: int) -> int:
-
-
-        queue = deque([])
-
-        #we initialize the queue first
-        #as we need to keep track of the kth person, we add the index as well
+        # each item is [person index, tickets still needed]
+        queue = deque()
         for i in range(len(tickets)):
-            ticket_needed = tickets[i]
-            queue.appendleft([i,ticket_needed])
+            queue.append([i, tickets[i]])
 
-        #keep track of overall time
         time = 0
-
-        #we continue until queue is empty
-        while(queue):
-
-            #each person spends one second for purchase
+        while queue:
             time += 1
-
-            #access the first person and her ticket needed from the queue
-            first_person_in_queue, tickets_remaining = queue[-1]
-
-            #the first person buys one ticket , so she needs one less ticket
-            tickets_remaining -= 1
-
-            #we remove the first person from the queue
-            queue.pop()
-
-            #if the first person still needs to buy more tickets, we move her back to the end of the queue
-            if(tickets_remaining != 0):
-                queue.appendleft([first_person_in_queue, tickets_remaining])
-            #if the first person is the target and she has bought all the tickets, we return the time
-            else:
-                if(first_person_in_queue == k):
-                    return time
-
+            person, left = queue.popleft()
+            left -= 1
+            if left != 0:
+                queue.append([person, left])
+            elif person == k:
+                return time
         return time
 ```
+
+Person `k` can be at the front and still have tickets left. Only return when their remaining count hits $$0$$.
 
 export const suggestedProblems = [
   {

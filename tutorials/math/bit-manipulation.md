@@ -149,7 +149,7 @@ For example, $0010_2$ ^ $0011_2 = 0001_2$ because the first bit got $0$ and $1$ 
 
 - X ^ 0 = X
 - X ^ X = 0
-- X ^ 1 = ~X (Compliment of that number)
+- X ^ 1 flips only the lowest bit. ~X flips every bit. Those are different operations.
 - X ^ Y = Y ^ X (Commutativity)
 - (X ^ Y) ^ Z = X ^ (Y ^ Z) (Associativity)
 
@@ -273,11 +273,11 @@ public:
 
 ### Right-Shift
 
-$>>$ shifts the bits to the right. For example $3_{10}$ $(0011_2)$ $>> 1$ would become $1$ $(0010_2)$.
+$>>$ shifts the bits to the right. For example $3_{10}$ $(0011_2)$ $>> 1$ becomes $1$ $(0001_2)$.
 
 $4 >> 1$ dividing $4$ by $2$. Also $n >> m$ means dividing $n$ by $2$ power m. i.e, $n = n / (2^m)$
 
-In simple, $n >> m$ _shifting each bit of n to right m times_. Let's say, $n = 8$ and $m = 2$. $n$ can be represented as $1000_2$ in binary, Therefore, $8 >> 2$ = $1000_2$ >> $2$$ = $0010_2$ (4), which is same as $(8 / 2^2)$ = $4$
+In simple, $n >> m$ _shifting each bit of n to right m times_. Let's say, $n = 8$ and $m = 2$. $n$ can be represented as $1000_2$ in binary, Therefore, $8 >> 2 = 1000_2 >> 2 = 0010_2$ ($4$), which is the same as $8 / 2^2 = 4$.
 
 #### Example: Check the bits one by one
 

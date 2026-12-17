@@ -13,11 +13,11 @@ keywords:
 
 ## Overview
 
-In this tutorial you will learn about Linked Lists, and its implementation using Java.
+A linked list is a chain of nodes. Each node holds a value and a link to the next node. The first node is called the head. The last node's link is empty, written `null`. You can name the first node anything, but `head` is the usual name.
 
-Problem with using Arrays was that we have to have some idea about the size of the array that we require. To counter this we learnt about dynamic arrays. Linked list is another approach to tackle this problem. In linked lists we do not have to worry about the size at all.
+An array keeps its items in one contiguous block, so you should know how many slots you need, or use a dynamic array that copies itself when it grows. A linked list grows by adding one node anywhere there is room. You reach an item by following links from the head, not by jumping to an index.
 
-A linked list is a linear data structure that has a series of connected nodes. Each node has two fields, $data$ and an $address$. We call the start of a linked list, $head$. We can all it anything but by convention, we'll call it $head$.
+The code below is Java. The shape is the same in other languages: one object for the node, one field for the value, one field for the next node.
 
 ## Representation of a Linked List
 
@@ -38,8 +38,8 @@ class Node {
   int data;
   Node next;
 
-  public Node(){
-    this.data = data;
+  public Node() {
+    this.data = 0;
     this.next = null;
   }
 }
@@ -87,11 +87,11 @@ The asterisk (\*) signifies the address of the node, and not the value of that n
 
 ## Linked List in Memory
 
-In arrays the elements are contiguous, which means they are placed one after the other in the memory. However, in linked lists, the elements are scattered in the memory.
+Array items sit next to each other in memory. That is why `a[i]` is instant: the program computes the address from the start of the block plus `i`.
 
-When we declare an integer array of size $15$, we would require 60 bytes of contiguous space in the memory to store the elements of that array. But in linked list we would only have to find $4$ bytes to store the first element and from there, we look for another $4$ bytes to store the next element. So, we see that the linked list items are scattered in memory unlike arrays.
+Linked-list nodes can sit anywhere. Each node stores its value and the address of the next node. To reach the third node you start at `head`, then follow `next`, then follow `next` again. There is no formula for "index 2".
 
-That is the advantage linked lists have over array when it comes to memory. We have to look for smaller spaces to store the items, rather than chunks of contiguous space.
+A node is bigger than one integer, because it also stores that address. The gain is not smaller memory. The gain is cheap inserts and deletes in the middle, once you already hold the previous node. The cost is slow access by index.
 
 ![image](https://user-images.githubusercontent.com/44477975/197190434-c302adcf-72de-4192-98d1-3df4339215d4.png)
 

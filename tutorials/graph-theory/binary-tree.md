@@ -1,6 +1,6 @@
 ---
 title: 'Binary Tree'
-description: 'Binary Tree is a tree structure in which eacho node only contains at most two children'
+description: 'A tree in which each node has at most two children, called the left child and the right child.'
 keywords:
   - leetcode
   - tutorial
@@ -16,8 +16,8 @@ A binary tree is a tree data structure in which each node has at most two childr
 
 ## Properties
 
-- The number of nodes on level $l$ is equal to the $2^l$, like on level $0$ (root node) we got $2 ^ 0 >= 1$ node only.
-- The Maximum number of nodes in a binary tree of height $h$ is $2^h - 1$.
+- Level $$l$$ has at most $$2^l$$ nodes. Level $$0$$ is the root, so that level has $$1$$ node. A level reaches $$2^l$$ only when every slot on that level exists.
+- Height here means the number of edges on the longest path from the root to a leaf. A binary tree of height $$h$$ has at most $$2^{h+1} - 1$$ nodes. A single root has height $$0$$ and $$1$$ node.
 
 ## Traversal
 
