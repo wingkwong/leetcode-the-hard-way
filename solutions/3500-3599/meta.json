@@ -2,6 +2,7 @@
   "title": "3500 - 3599",
   "description": "Solutions categorised by Problem IDs",
   "pages": [
+    "3500-minimum-cost-to-divide-array-into-subarrays-hard",
     "3505-minimum-operations-to-make-elements-within-k-subarrays-equal-hard",
     "3561-resulting-string-after-adjacent-removals-medium"
   ]
