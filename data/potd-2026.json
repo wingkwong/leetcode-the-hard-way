@@ -2462,5 +2462,12 @@
     "title": "Minimum Cost to Divide Array Into Subarrays",
     "slug": "minimum-cost-to-divide-array-into-subarrays",
     "solutionUrl": "/solutions/3500-3599/minimum-cost-to-divide-array-into-subarrays-hard/"
+  },
+  {
+    "date": "2026-12-19",
+    "questionId": "1961",
+    "title": "Check If String Is a Prefix of Array",
+    "slug": "check-if-string-is-a-prefix-of-array",
+    "solutionUrl": "/solutions/1900-1999/check-if-string-is-a-prefix-of-array-easy/"
   }
 ]
