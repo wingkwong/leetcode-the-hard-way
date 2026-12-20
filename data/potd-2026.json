@@ -2469,5 +2469,12 @@
     "title": "Check If String Is a Prefix of Array",
     "slug": "check-if-string-is-a-prefix-of-array",
     "solutionUrl": "/solutions/1900-1999/check-if-string-is-a-prefix-of-array-easy/"
+  },
+  {
+    "date": "2026-12-20",
+    "questionId": "2104",
+    "title": "Sum of Subarray Ranges",
+    "slug": "sum-of-subarray-ranges",
+    "solutionUrl": "/solutions/2100-2199/sum-of-subarray-ranges-medium/"
   }
 ]

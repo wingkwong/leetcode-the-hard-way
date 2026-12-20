@@ -2,7 +2,7 @@
   "title": "2100 - 2199",
   "description": "Solutions categorised by Problem IDs",
   "pages": [
-    "2104-solving-questions-with-brainpower-medium",
+    "2104-sum-of-subarray-ranges-medium",
     "2108-find-first-palindromic-string-in-the-array-easy",
     "2109-adding-spaces-to-a-string-medium",
     "2110-number-of-smooth-descent-periods-of-a-stock-medium",
@@ -14,6 +14,7 @@
     "2124-check-if-all-as-appears-before-all-bs-easy",
     "2127-maximum-employees-to-be-invited-to-a-meeting-hard",
     "2131-longest-palindrome-by-concatenating-two-letter-words-medium",
+    "2140-solving-questions-with-brainpower-medium",
     "2144-minimum-cost-of-buying-candies-with-discount-easy",
     "2145-count-the-hidden-sequences-medium",
     "2146-k-highest-ranked-items-within-a-price-range-medium",
