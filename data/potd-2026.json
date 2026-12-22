@@ -2483,5 +2483,12 @@
     "title": "Check if an Original String Exists Given Two Encoded Strings",
     "slug": "check-if-an-original-string-exists-given-two-encoded-strings",
     "solutionUrl": "/solutions/2000-2099/check-if-an-original-string-exists-given-two-encoded-strings-hard/"
+  },
+  {
+    "date": "2026-12-22",
+    "questionId": "3545",
+    "title": "Minimum Deletions for At Most K Distinct Characters",
+    "slug": "minimum-deletions-for-at-most-k-distinct-characters",
+    "solutionUrl": "/solutions/3500-3599/minimum-deletions-for-at-most-k-distinct-characters-easy/"
   }
 ]
