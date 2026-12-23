@@ -2490,5 +2490,12 @@
     "title": "Minimum Deletions for At Most K Distinct Characters",
     "slug": "minimum-deletions-for-at-most-k-distinct-characters",
     "solutionUrl": "/solutions/3500-3599/minimum-deletions-for-at-most-k-distinct-characters-easy/"
+  },
+  {
+    "date": "2026-12-23",
+    "questionId": "2262",
+    "title": "Total Appeal of A String",
+    "slug": "total-appeal-of-a-string",
+    "solutionUrl": "/solutions/2200-2299/total-appeal-of-a-string-hard/"
   }
 ]

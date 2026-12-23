@@ -1,6 +1,6 @@
 ---
 title: 'LeetCode 2262 – Total Appeal of A String'
-description: 'Sum the number of distinct characters over all substrings by tracking each character''s contribution from its occurrence positions.'
+description: "Sum the number of distinct characters over all substrings by tracking each character's contribution from its occurrence positions."
 rating: 2033
 ---
 
@@ -52,10 +52,46 @@ The total sum is 4 + 6 + 6 + 4 = 20.
 - `1 <= s.length <= 10^5`
 - `s` consists of lowercase English letters.
 
-## Approach 1: Hash Map
+## Approach 1: Last Occurrence
 
-Observation: The appeal of all substrings ending at $$i$$-th is that ending at $$i - 1$$th plus the number of substrings that don't contain $$s[i]$$, which can be calculated by tracking the last occurrence.
+The appeal of a substring is the number of distinct characters in it. Instead of listing every substring, count how many substrings each character occurrence contributes to.
 
+Consider the character $s[i]$. Let $p$ be the previous index where the same character appears, or $-1$ if $s[i]$ is the first occurrence. This occurrence is the first copy of that character in a substring exactly when the substring starts after $p$ and ends at or after $i$. There are $i - p$ choices for the start and $n - i$ choices for the end, where $n$ is the length of $s$. So $s[i]$ adds $(i - p) \cdot (n - i)$ to the total appeal.
+
+Every substring counts each of its distinct characters once, at the leftmost occurrence of that character inside the substring. Adding these contributions over every index therefore gives the sum of appeals of all substrings.
+
+The same count can be accumulated by ending index. Let $f(i)$ be the total appeal of all substrings that end at $i$. Those substrings are the substrings that end at $i - 1$, each extended by $s[i]$, plus the singleton $s[i]$. Extending a substring increases its appeal by $1$ only when $s[i]$ is new to it, which happens for exactly $i - p$ substrings. Therefore $f(i) = f(i - 1) + (i - p)$, and the answer is the sum of every $f(i)$. Each occurrence at index $k$ adds $k - p_k$ to every $f(i)$ with $i \ge k$, which is again $(k - p_k) \cdot (n - k)$.
+
+Scan $s$ from left to right and remember the last index of each character. One form adds the full contribution of $s[i]$ immediately. The other updates $f(i)$ and adds that value to the answer.
+
+For $s =$ `"abbca"`:
+
+- Index $0$, `'a'`: previous index $-1$, contribution $(0 - (-1)) \cdot (5 - 0) = 5$.
+- Index $1$, `'b'`: previous index $-1$, contribution $(1 - (-1)) \cdot (5 - 1) = 8$.
+- Index $2$, `'b'`: previous index $1$, contribution $(2 - 1) \cdot (5 - 2) = 3$.
+- Index $3$, `'c'`: previous index $-1$, contribution $(3 - (-1)) \cdot (5 - 3) = 8$.
+- Index $4$, `'a'`: previous index $0$, contribution $(4 - 0) \cdot (5 - 4) = 4$.
+
+The total is $5 + 8 + 3 + 8 + 4 = 28$. The ending appeals are $1, 3, 4, 8, 12$, and their sum is also $28$.
+
+The time complexity is $O(n)$ and the space complexity is $O(1)$, where $n$ is the length of $s$.
+
+<Tabs>
+<TabItem value="py" label="Python">
+<SolutionAuthor name="@wkw"/>
+
+```py
+class Solution:
+    def appealSum(self, s: str) -> int:
+        res, last = 0, {}
+        for i, c in enumerate(s):
+            res += (i - last.get(c, -1)) * (len(s) - i)
+            last[c] = i
+        return res
+```
+
+</TabItem>
+<TabItem value="cpp" label="C++">
 <SolutionAuthor name="@wkw"/>
 
 ```cpp
@@ -74,3 +110,6 @@ public:
     }
 };
 ```
+
+</TabItem>
+</Tabs>
