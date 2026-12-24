@@ -2497,5 +2497,12 @@
     "title": "Total Appeal of A String",
     "slug": "total-appeal-of-a-string",
     "solutionUrl": "/solutions/2200-2299/total-appeal-of-a-string-hard/"
+  },
+  {
+    "date": "2026-12-24",
+    "questionId": "319",
+    "title": "Bulb Switcher",
+    "slug": "bulb-switcher",
+    "solutionUrl": "/solutions/0300-0399/bulb-switcher-medium/"
   }
 ]
