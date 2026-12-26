@@ -2511,5 +2511,12 @@
     "title": "Bulb Switcher II",
     "slug": "bulb-switcher-ii",
     "solutionUrl": "/solutions/0600-0699/bulb-switcher-ii-medium/"
+  },
+  {
+    "date": "2026-12-26",
+    "questionId": "3842",
+    "title": "Toggle Light Bulbs",
+    "slug": "toggle-light-bulbs",
+    "solutionUrl": "/solutions/3800-3899/toggle-light-bulbs-easy/"
   }
 ]

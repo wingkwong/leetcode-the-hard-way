@@ -3,6 +3,7 @@
   "description": "Solutions categorised by Problem IDs",
   "pages": [
     "3841-palindromic-path-queries-in-a-tree-hard",
+    "3842-toggle-light-bulbs-easy",
     "3863-minimum-operations-to-sort-a-string-medium",
     "3870-count-commas-in-range-easy",
     "3872-longest-arithmetic-sequence-after-changing-at-most-one-element-medium",
