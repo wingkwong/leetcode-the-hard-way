@@ -2518,5 +2518,12 @@
     "title": "Toggle Light Bulbs",
     "slug": "toggle-light-bulbs",
     "solutionUrl": "/solutions/3800-3899/toggle-light-bulbs-easy/"
+  },
+  {
+    "date": "2026-12-27",
+    "questionId": "3894",
+    "title": "Traffic Signal Color",
+    "slug": "traffic-signal-color",
+    "solutionUrl": "/solutions/3800-3899/traffic-signal-color-easy/"
   }
 ]
