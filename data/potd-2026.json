@@ -2525,5 +2525,12 @@
     "title": "Traffic Signal Color",
     "slug": "traffic-signal-color",
     "solutionUrl": "/solutions/3800-3899/traffic-signal-color-easy/"
+  },
+  {
+    "date": "2026-12-28",
+    "questionId": "3964",
+    "title": "Minimum Lights to Illuminate a Road",
+    "slug": "minimum-lights-to-illuminate-a-road",
+    "solutionUrl": "/solutions/3900-3999/minimum-lights-to-illuminate-a-road-medium/"
   }
 ]
