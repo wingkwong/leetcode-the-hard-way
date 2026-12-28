@@ -1,0 +1,213 @@
+---
+title: 'Counting Sort'
+description: 'Counting sort uses value frequencies to sort integers when the value range is small.'
+hide_table_of_contents: false
+keywords:
+  - leetcode
+  - tutorial
+  - sorting
+  - algorithm
+  - counting sort
+---
+
+<TutorialCredits authors="@wkw" />
+
+## Overview
+
+Counting sort does not compare values with each other. It counts how many times each value appears, then writes those values back in order.
+
+It works when the values are integers in a known range `[lo, hi]`. Let `k = hi - lo + 1`. Time is $$O(n + k)$$. If `k` is much larger than `n`, the count array wastes space and a comparison sort is better.
+
+```text
+nums = [2, 0, 2, 1, 0]
+count of 0, 1, 2 = [2, 1, 2]
+write back:        [0, 0, 1, 2, 2]
+```
+
+The simple write-back above is enough when you only need the sorted values. A stable version also keeps the original order of equal keys. Radix sort needs that stable version.
+
+## Stable counting sort
+
+1. Count each value.
+2. Turn counts into prefix sums. `count[x]` is then the first free slot after all values `<= x`.
+3. Walk the input from right to left. Place each value into its slot and decrement the slot.
+
+Walking right to left is what keeps equal values stable.
+
+Negative numbers are fine. Subtract `lo` so the smallest value maps to index 0.
+
+## Example: [0075 - Sort Colors](https://leetcode.com/problems/sort-colors/)
+
+> Given an array `nums` with `n` objects colored red, white, or blue, sort them in-place so that objects of the same color are adjacent, with the colors in the order red, white, and blue.
+
+The values are only `0`, `1`, and `2`. Count each color, then overwrite `nums` with that many `0`s, then `1`s, then `2`s. This is counting sort on a range of size 3.
+
+<Tabs>
+<TabItem value="py" label="Python">
+
+```py
+class Solution:
+    def sortColors(self, nums: List[int]) -> None:
+        count = [0, 0, 0]
+        for x in nums:
+            count[x] += 1
+        i = 0
+        for color in range(3):
+            for _ in range(count[color]):
+                nums[i] = color
+                i += 1
+```
+
+</TabItem>
+<TabItem value="cpp" label="C++">
+
+```cpp
+class Solution {
+public:
+    void sortColors(vector<int>& nums) {
+        int count[3] = {0, 0, 0};
+        for (int x : nums) count[x]++;
+        int i = 0;
+        for (int color = 0; color < 3; color++) {
+            while (count[color]--) nums[i++] = color;
+        }
+    }
+};
+```
+
+</TabItem>
+<TabItem value="java" label="Java">
+
+```java
+class Solution {
+    public void sortColors(int[] nums) {
+        int[] count = new int[3];
+        for (int x : nums) count[x]++;
+        int i = 0;
+        for (int color = 0; color < 3; color++) {
+            while (count[color]-- > 0) nums[i++] = color;
+        }
+    }
+}
+```
+
+</TabItem>
+</Tabs>
+
+Time is $$O(n)$$. Extra space is $$O(1)$$ because the range has only 3 values.
+
+## Example: [0912 - Sort an Array](https://leetcode.com/problems/sort-an-array/)
+
+> Given an array of integers `nums`, sort the array in ascending order and return it.
+
+The constraints keep every value between `-5 * 10^4` and `5 * 10^4`, so `k` is about `10^5`. Counting sort fits. Use the stable version so the same code can later serve as a radix-sort digit pass.
+
+<Tabs>
+<TabItem value="py" label="Python">
+
+```py
+class Solution:
+    def sortArray(self, nums: List[int]) -> List[int]:
+        lo, hi = min(nums), max(nums)
+        k = hi - lo + 1
+        count = [0] * k
+        for x in nums:
+            count[x - lo] += 1
+        for i in range(1, k):
+            count[i] += count[i - 1]
+        out = [0] * len(nums)
+        for x in reversed(nums):
+            count[x - lo] -= 1
+            out[count[x - lo]] = x
+        return out
+```
+
+</TabItem>
+<TabItem value="cpp" label="C++">
+
+```cpp
+class Solution {
+public:
+    vector<int> sortArray(vector<int>& nums) {
+        int lo = *min_element(nums.begin(), nums.end());
+        int hi = *max_element(nums.begin(), nums.end());
+        int k = hi - lo + 1;
+        vector<int> count(k, 0);
+        for (int x : nums) count[x - lo]++;
+        for (int i = 1; i < k; i++) count[i] += count[i - 1];
+        vector<int> out(nums.size());
+        for (int i = (int)nums.size() - 1; i >= 0; i--) {
+            int x = nums[i];
+            count[x - lo]--;
+            out[count[x - lo]] = x;
+        }
+        return out;
+    }
+};
+```
+
+</TabItem>
+</Tabs>
+
+## Example: [1365 - How Many Numbers Are Smaller Than the Current Number](https://leetcode.com/problems/how-many-numbers-are-smaller-than-the-current-number/)
+
+> Given the array `nums`, for each `nums[i]` find out how many numbers in the array are smaller than it.
+
+Count frequencies first. The prefix of those counts is the number of values smaller than the current value. Values sit in `[0, 100]`, so the count array is tiny.
+
+<Tabs>
+<TabItem value="py" label="Python">
+
+```py
+class Solution:
+    def smallerNumbersThanCurrent(self, nums: List[int]) -> List[int]:
+        count = [0] * 101
+        for x in nums:
+            count[x] += 1
+        for i in range(1, 101):
+            count[i] += count[i - 1]
+        ans = []
+        for x in nums:
+            ans.append(0 if x == 0 else count[x - 1])
+        return ans
+```
+
+</TabItem>
+</Tabs>
+
+export const suggestedProblems = [
+  {
+    problemName: '0075 - Sort Colors',
+    difficulty: 'Medium',
+    leetCodeLink: 'https://leetcode.com/problems/sort-colors/',
+    solutionLink: '../../../solutions/0000-0099/sort-colors-medium',
+  },
+  {
+    problemName: '0912 - Sort an Array',
+    difficulty: 'Medium',
+    leetCodeLink: 'https://leetcode.com/problems/sort-an-array/',
+    solutionLink: '../../../solutions/0900-0999/sort-an-array-medium',
+  },
+  {
+    problemName: '1365 - How Many Numbers Are Smaller Than the Current Number',
+    difficulty: 'Easy',
+    leetCodeLink:
+      'https://leetcode.com/problems/how-many-numbers-are-smaller-than-the-current-number/',
+    solutionLink:
+      '../../../solutions/1300-1399/how-many-numbers-are-smaller-than-the-current-number-easy',
+  },
+  {
+    problemName: '1122 - Relative Sort Array',
+    difficulty: 'Easy',
+    leetCodeLink: 'https://leetcode.com/problems/relative-sort-array/',
+    solutionLink: '',
+  },
+  {
+    problemName: '1051 - Height Checker',
+    difficulty: 'Easy',
+    leetCodeLink: 'https://leetcode.com/problems/height-checker/',
+    solutionLink: '',
+  },
+];
+
+<Table title="Suggested Problems" data={suggestedProblems} />

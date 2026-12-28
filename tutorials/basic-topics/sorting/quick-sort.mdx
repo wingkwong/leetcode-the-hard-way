@@ -1,0 +1,234 @@
+---
+title: 'Quick Sort'
+description: 'Quick sort partitions an array around a pivot, then sorts the two sides.'
+hide_table_of_contents: false
+keywords:
+  - leetcode
+  - tutorial
+  - sorting
+  - algorithm
+  - quick sort
+---
+
+<TutorialCredits authors="@wkw" />
+
+## Overview
+
+Quick sort picks one value, called the pivot, and rearranges the array so that:
+
+- every value smaller than the pivot sits on the left
+- every value larger than the pivot sits on the right
+- the pivot itself sits in its final sorted place
+
+Then it repeats the same work on the left side and the right side. A side with 0 or 1 value is already sorted.
+
+```text
+[5, 2, 3, 1]     pick pivot 3
+[2, 1, 3, 5]     3 is now in place
+[1, 2, 3, 5]     sort the left side
+```
+
+The useful property is the partition. After one partition, you never compare a left value with a right value again.
+
+## Partition
+
+This version uses the last value as the pivot. Walk a write index `store` from the left. Every time you see a value smaller than the pivot, swap it into the `store` slot and move `store` right. At the end, swap the pivot into `store`.
+
+```text
+nums = [5, 2, 3, 1], pivot = 1
+5 > 1, skip
+2 > 1, skip
+3 > 1, skip
+swap pivot into index 0
+[1, 2, 3, 5]
+```
+
+A bad pivot makes one side empty and the other side almost the whole array. Then the running time becomes $$O(n^2)$$. A random pivot, or the median of a few samples, makes that case rare.
+
+## Example: [0912 - Sort an Array](https://leetcode.com/problems/sort-an-array/)
+
+> Given an array of integers `nums`, sort the array in ascending order and return it.
+
+Sort with quick sort. Use a random pivot so a sorted or reverse-sorted input does not always hit the slow case. Recurse on the two sides of the pivot.
+
+<Tabs>
+<TabItem value="py" label="Python">
+
+```py
+import random
+
+class Solution:
+    def sortArray(self, nums: List[int]) -> List[int]:
+        self.quick_sort(nums, 0, len(nums) - 1)
+        return nums
+
+    def quick_sort(self, nums: List[int], left: int, right: int) -> None:
+        if left >= right:
+            return
+        pivot_index = self.partition(nums, left, right)
+        self.quick_sort(nums, left, pivot_index - 1)
+        self.quick_sort(nums, pivot_index + 1, right)
+
+    def partition(self, nums: List[int], left: int, right: int) -> int:
+        pivot_at = random.randint(left, right)
+        nums[pivot_at], nums[right] = nums[right], nums[pivot_at]
+        pivot = nums[right]
+        store = left
+        for i in range(left, right):
+            if nums[i] < pivot:
+                nums[store], nums[i] = nums[i], nums[store]
+                store += 1
+        nums[store], nums[right] = nums[right], nums[store]
+        return store
+```
+
+</TabItem>
+<TabItem value="cpp" label="C++">
+
+```cpp
+class Solution {
+public:
+    vector<int> sortArray(vector<int>& nums) {
+        quickSort(nums, 0, (int)nums.size() - 1);
+        return nums;
+    }
+
+    void quickSort(vector<int>& nums, int left, int right) {
+        if (left >= right) return;
+        int pivotIndex = partition(nums, left, right);
+        quickSort(nums, left, pivotIndex - 1);
+        quickSort(nums, pivotIndex + 1, right);
+    }
+
+    int partition(vector<int>& nums, int left, int right) {
+        int pivotAt = left + rand() % (right - left + 1);
+        swap(nums[pivotAt], nums[right]);
+        int pivot = nums[right];
+        int store = left;
+        for (int i = left; i < right; i++) {
+            if (nums[i] < pivot) {
+                swap(nums[store], nums[i]);
+                store++;
+            }
+        }
+        swap(nums[store], nums[right]);
+        return store;
+    }
+};
+```
+
+</TabItem>
+<TabItem value="java" label="Java">
+
+```java
+class Solution {
+    private final Random random = new Random();
+
+    public int[] sortArray(int[] nums) {
+        quickSort(nums, 0, nums.length - 1);
+        return nums;
+    }
+
+    private void quickSort(int[] nums, int left, int right) {
+        if (left >= right) return;
+        int pivotIndex = partition(nums, left, right);
+        quickSort(nums, left, pivotIndex - 1);
+        quickSort(nums, pivotIndex + 1, right);
+    }
+
+    private int partition(int[] nums, int left, int right) {
+        int pivotAt = left + random.nextInt(right - left + 1);
+        swap(nums, pivotAt, right);
+        int pivot = nums[right];
+        int store = left;
+        for (int i = left; i < right; i++) {
+            if (nums[i] < pivot) {
+                swap(nums, store, i);
+                store++;
+            }
+        }
+        swap(nums, store, right);
+        return store;
+    }
+
+    private void swap(int[] nums, int i, int j) {
+        int tmp = nums[i];
+        nums[i] = nums[j];
+        nums[j] = tmp;
+    }
+}
+```
+
+</TabItem>
+</Tabs>
+
+Equal values stay on the right of this partition, so the sort is not stable. Average time is $$O(n \log n)$$. Extra space is the recursion stack, $$O(\log n)$$ on average.
+
+## Example: [0215 - Kth Largest Element in an Array](https://leetcode.com/problems/kth-largest-element-in-an-array/)
+
+> Given an integer array `nums` and an integer `k`, return the `k`th largest element in the array.
+
+You do not need a full sort. After one partition, the pivot is in its final index. If that index is the one you want, stop. Otherwise recurse into only one side. This is quickselect. Average time is $$O(n)$$.
+
+The `k`th largest value is the value at index `n - k` after a full ascending sort.
+
+<Tabs>
+<TabItem value="py" label="Python">
+
+```py
+import random
+
+class Solution:
+    def findKthLargest(self, nums: List[int], k: int) -> int:
+        target = len(nums) - k
+        left, right = 0, len(nums) - 1
+        while True:
+            pivot_index = self.partition(nums, left, right)
+            if pivot_index == target:
+                return nums[pivot_index]
+            if pivot_index < target:
+                left = pivot_index + 1
+            else:
+                right = pivot_index - 1
+
+    def partition(self, nums: List[int], left: int, right: int) -> int:
+        pivot_at = random.randint(left, right)
+        nums[pivot_at], nums[right] = nums[right], nums[pivot_at]
+        pivot = nums[right]
+        store = left
+        for i in range(left, right):
+            if nums[i] < pivot:
+                nums[store], nums[i] = nums[i], nums[store]
+                store += 1
+        nums[store], nums[right] = nums[right], nums[store]
+        return store
+```
+
+</TabItem>
+</Tabs>
+
+export const suggestedProblems = [
+  {
+    problemName: '0912 - Sort an Array',
+    difficulty: 'Medium',
+    leetCodeLink: 'https://leetcode.com/problems/sort-an-array/',
+    solutionLink: '../../../solutions/0900-0999/sort-an-array-medium',
+  },
+  {
+    problemName: '0215 - Kth Largest Element in an Array',
+    difficulty: 'Medium',
+    leetCodeLink:
+      'https://leetcode.com/problems/kth-largest-element-in-an-array/',
+    solutionLink:
+      '../../../solutions/0200-0299/kth-largest-element-in-an-array-medium',
+  },
+  {
+    problemName: '0973 - K Closest Points to Origin',
+    difficulty: 'Medium',
+    leetCodeLink: 'https://leetcode.com/problems/k-closest-points-to-origin/',
+    solutionLink:
+      '../../../solutions/0900-0999/k-closest-points-to-origin-medium',
+  },
+];
+
+<Table title="Suggested Problems" data={suggestedProblems} />

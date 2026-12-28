@@ -1,0 +1,205 @@
+---
+title: 'Radix Sort'
+description: 'Radix sort orders integers digit by digit, using a stable sort on each digit.'
+hide_table_of_contents: false
+keywords:
+  - leetcode
+  - tutorial
+  - sorting
+  - algorithm
+  - radix sort
+---
+
+<TutorialCredits authors="@wkw" />
+
+## Overview
+
+Radix sort looks at one digit at a time. Least-significant-digit radix sort starts at the ones place, then the tens place, then the hundreds place, and so on.
+
+Each digit pass must be stable. After the tens pass, numbers that share a tens digit must still be ordered by their ones digits.
+
+```text
+[170, 45, 75, 90, 802, 24, 2, 66]
+
+ones:    [170, 90, 802, 2, 24, 45, 75, 66]
+tens:    [802, 2, 24, 45, 66, 170, 75, 90]
+hundreds:[2, 24, 45, 66, 75, 90, 170, 802]
+```
+
+Counting sort is the usual digit pass. Each digit is in `0..9`, so the count array has size 10. If the largest number has `d` digits, total time is $$O(d \cdot (n + 10))$$.
+
+Read [Counting Sort](/tutorials/basic-topics/sorting/counting-sort/) first if the stable count pass is new.
+
+## Negative numbers
+
+The digit loop above assumes non-negative integers. For mixed signs:
+
+1. Sort the negative values by absolute value, then reverse them.
+2. Sort the non-negative values.
+3. Concatenate negatives, then non-negatives.
+
+Another option is to add `abs(min)` to every value, sort, then subtract it back. That only works when the shifted values still fit in the integer type you use.
+
+## Example: [0912 - Sort an Array](https://leetcode.com/problems/sort-an-array/)
+
+> Given an array of integers `nums`, sort the array in ascending order and return it.
+
+Split negatives and non-negatives. Run LSD radix sort on absolute values. Reverse the negative half so `-5` comes before `-1`.
+
+<Tabs>
+<TabItem value="py" label="Python">
+
+```py
+class Solution:
+    def sortArray(self, nums: List[int]) -> List[int]:
+        neg = [-x for x in nums if x < 0]
+        pos = [x for x in nums if x >= 0]
+        self.radix_sort(neg)
+        self.radix_sort(pos)
+        return [-x for x in reversed(neg)] + pos
+
+    def radix_sort(self, nums: List[int]) -> None:
+        if not nums:
+            return
+        max_val = max(nums)
+        exp = 1
+        while max_val // exp > 0:
+            self.counting_pass(nums, exp)
+            exp *= 10
+
+    def counting_pass(self, nums: List[int], exp: int) -> None:
+        n = len(nums)
+        count = [0] * 10
+        for x in nums:
+            count[(x // exp) % 10] += 1
+        for i in range(1, 10):
+            count[i] += count[i - 1]
+        out = [0] * n
+        for x in reversed(nums):
+            digit = (x // exp) % 10
+            count[digit] -= 1
+            out[count[digit]] = x
+        nums[:] = out
+```
+
+</TabItem>
+<TabItem value="cpp" label="C++">
+
+```cpp
+class Solution {
+public:
+    vector<int> sortArray(vector<int>& nums) {
+        vector<int> neg, pos;
+        for (int x : nums) {
+            if (x < 0) neg.push_back(-x);
+            else pos.push_back(x);
+        }
+        radixSort(neg);
+        radixSort(pos);
+        vector<int> ans;
+        for (int i = (int)neg.size() - 1; i >= 0; i--) ans.push_back(-neg[i]);
+        ans.insert(ans.end(), pos.begin(), pos.end());
+        return ans;
+    }
+
+    void radixSort(vector<int>& nums) {
+        if (nums.empty()) return;
+        int maxVal = *max_element(nums.begin(), nums.end());
+        for (int exp = 1; maxVal / exp > 0; exp *= 10) countingPass(nums, exp);
+    }
+
+    void countingPass(vector<int>& nums, int exp) {
+        int n = nums.size();
+        vector<int> count(10, 0), out(n);
+        for (int x : nums) count[(x / exp) % 10]++;
+        for (int i = 1; i < 10; i++) count[i] += count[i - 1];
+        for (int i = n - 1; i >= 0; i--) {
+            int digit = (nums[i] / exp) % 10;
+            out[--count[digit]] = nums[i];
+        }
+        nums.swap(out);
+    }
+};
+```
+
+</TabItem>
+<TabItem value="java" label="Java">
+
+```java
+class Solution {
+    public int[] sortArray(int[] nums) {
+        int negCount = 0;
+        for (int x : nums) if (x < 0) negCount++;
+        int[] neg = new int[negCount];
+        int[] pos = new int[nums.length - negCount];
+        int ni = 0, pi = 0;
+        for (int x : nums) {
+            if (x < 0) neg[ni++] = -x;
+            else pos[pi++] = x;
+        }
+        radixSort(neg);
+        radixSort(pos);
+        int[] ans = new int[nums.length];
+        int k = 0;
+        for (int i = neg.length - 1; i >= 0; i--) ans[k++] = -neg[i];
+        for (int x : pos) ans[k++] = x;
+        return ans;
+    }
+
+    private void radixSort(int[] nums) {
+        if (nums.length == 0) return;
+        int maxVal = nums[0];
+        for (int x : nums) maxVal = Math.max(maxVal, x);
+        for (int exp = 1; maxVal / exp > 0; exp *= 10) countingPass(nums, exp);
+    }
+
+    private void countingPass(int[] nums, int exp) {
+        int n = nums.length;
+        int[] count = new int[10];
+        int[] out = new int[n];
+        for (int x : nums) count[(x / exp) % 10]++;
+        for (int i = 1; i < 10; i++) count[i] += count[i - 1];
+        for (int i = n - 1; i >= 0; i--) {
+            int digit = (nums[i] / exp) % 10;
+            out[--count[digit]] = nums[i];
+        }
+        System.arraycopy(out, 0, nums, 0, n);
+    }
+}
+```
+
+</TabItem>
+</Tabs>
+
+On 912, values have at most 5 digits, so `d` is tiny. Extra space is $$O(n)$$ for the output buffer of each pass.
+
+## Example: [0164 - Maximum Gap](https://leetcode.com/problems/maximum-gap/)
+
+> Given an integer array `nums`, return the maximum difference between two successive elements in its sorted form. If the array contains less than two elements, return 0.
+
+The problem asks for linear time. Radix sort gives a sorted array in linear time for 32-bit integers. Then scan adjacent pairs and keep the largest difference.
+
+A bucket method also works: if you place `n` numbers into `n - 1` buckets, the maximum gap cannot sit inside one bucket. Radix sort is the more direct reading of "sort in linear time, then scan".
+
+export const suggestedProblems = [
+  {
+    problemName: '0912 - Sort an Array',
+    difficulty: 'Medium',
+    leetCodeLink: 'https://leetcode.com/problems/sort-an-array/',
+    solutionLink: '../../../solutions/0900-0999/sort-an-array-medium',
+  },
+  {
+    problemName: '0164 - Maximum Gap',
+    difficulty: 'Medium',
+    leetCodeLink: 'https://leetcode.com/problems/maximum-gap/',
+    solutionLink: '',
+  },
+  {
+    problemName: '0561 - Array Partition',
+    difficulty: 'Easy',
+    leetCodeLink: 'https://leetcode.com/problems/array-partition/',
+    solutionLink: '',
+  },
+];
+
+<Table title="Suggested Problems" data={suggestedProblems} />
