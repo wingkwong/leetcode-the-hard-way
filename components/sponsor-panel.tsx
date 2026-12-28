@@ -60,11 +60,11 @@ export function SponsorPanel({ className }: SponsorPanelProps) {
         className="mx-auto block w-fit rounded-sm px-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fd-ring"
       >
         <img
-          src="https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png"
+          src="/img/buy-me-a-coffee.png"
           alt="Buy Me A Coffee"
           width={174}
-          height={41}
-          className="h-[41px] w-[174px]"
+          height={49}
+          className="h-auto w-[174px]"
         />
       </a>
     </section>

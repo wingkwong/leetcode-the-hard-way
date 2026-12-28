@@ -6,7 +6,7 @@ Contributions are welcome. Please see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Discord Community: https://discord.com/invite/Nqm4jJcyBf
 
-<a href="https://buymeacoffee.com/leetcodethehardway" target="_blank" rel="noopener noreferrer"><img src="https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png" alt="Buy Me A Coffee" width="174" height="41"></a>
+<a href="https://buymeacoffee.com/leetcodethehardway" target="_blank" rel="noopener noreferrer"><img src="./public/img/buy-me-a-coffee.png" alt="Buy Me A Coffee" width="174" height="49"></a>
 
 ## License
 
