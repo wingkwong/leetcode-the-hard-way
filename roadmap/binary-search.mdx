@@ -1,0 +1,172 @@
+---
+title: 'Binary Search'
+description: 'Practice binary search problems over sorted arrays, answer spaces, and monotonic conditions.'
+hide_table_of_contents: true
+sidebar_position: 70
+keywords:
+  - leetcode
+  - study plan
+  - roadmap
+  - binary search
+---
+
+Search a sorted range first. Then binary search the answer when a candidate value is easy to check.
+
+export const problems = [
+  {
+    problemName: '0704 - Binary Search',
+    difficulty: 'Easy',
+    leetCodeLink: 'https://leetcode.com/problems/binary-search/',
+    solutionLink: '../solutions/0700-0799/0704-binary-search-easy',
+  },
+  {
+    problemName: '0035 - Search Insert Position',
+    difficulty: 'Easy',
+    leetCodeLink: 'https://leetcode.com/problems/search-insert-position/',
+    solutionLink: '../solutions/0000-0099/0035-search-insert-position-easy',
+  },
+  {
+    problemName: '0278 - First Bad Version',
+    difficulty: 'Easy',
+    leetCodeLink: 'https://leetcode.com/problems/first-bad-version/',
+    solutionLink: '../solutions/0200-0299/0278-first-bad-version-easy',
+  },
+  {
+    problemName: '0069 - Sqrt(x)',
+    difficulty: 'Easy',
+    leetCodeLink: 'https://leetcode.com/problems/sqrtx/',
+    solutionLink: '../solutions/0000-0099/0069-sqrt-x-easy',
+  },
+  {
+    problemName: '0367 - Valid Perfect Square',
+    difficulty: 'Easy',
+    leetCodeLink: 'https://leetcode.com/problems/valid-perfect-square/',
+    solutionLink: '../solutions/0300-0399/0367-valid-perfect-square-easy',
+  },
+  {
+    problemName: '0374 - Guess Number Higher or Lower',
+    difficulty: 'Easy',
+    leetCodeLink: 'https://leetcode.com/problems/guess-number-higher-or-lower/',
+    solutionLink:
+      '../solutions/0300-0399/0374-guess-number-higher-or-lower-easy',
+  },
+  {
+    problemName: '0744 - Find Smallest Letter Greater Than Target',
+    difficulty: 'Easy',
+    leetCodeLink:
+      'https://leetcode.com/problems/find-smallest-letter-greater-than-target/',
+    solutionLink:
+      '../solutions/0700-0799/0744-find-smallest-letter-greater-than-target-easy',
+  },
+  {
+    problemName: '0852 - Peak Index in a Mountain Array',
+    difficulty: 'Easy',
+    leetCodeLink:
+      'https://leetcode.com/problems/peak-index-in-a-mountain-array/',
+    solutionLink:
+      '../solutions/0800-0899/0852-peak-index-in-a-mountain-array-easy',
+  },
+  {
+    problemName: '1539 - Kth Missing Positive Number',
+    difficulty: 'Easy',
+    leetCodeLink: 'https://leetcode.com/problems/kth-missing-positive-number/',
+    solutionLink:
+      '../solutions/1500-1599/1539-kth-missing-positive-number-easy',
+  },
+  {
+    problemName: '0033 - Search in Rotated Sorted Array',
+    difficulty: 'Medium',
+    leetCodeLink:
+      'https://leetcode.com/problems/search-in-rotated-sorted-array/',
+    solutionLink:
+      '../solutions/0000-0099/0033-search-in-rotated-sorted-array-medium',
+  },
+  {
+    problemName:
+      '0034 - Find First and Last Position of Element in Sorted Array',
+    difficulty: 'Medium',
+    leetCodeLink:
+      'https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/',
+    solutionLink:
+      '../solutions/0000-0099/0034-find-first-and-last-position-of-element-in-sorted-array-medium',
+  },
+  {
+    problemName: '0074 - Search a 2D Matrix',
+    difficulty: 'Medium',
+    leetCodeLink: 'https://leetcode.com/problems/search-a-2d-matrix/',
+    solutionLink: '../solutions/0000-0099/0074-search-a-2d-matrix-medium',
+  },
+  {
+    problemName: '0162 - Find Peak Element',
+    difficulty: 'Medium',
+    leetCodeLink: 'https://leetcode.com/problems/find-peak-element/',
+    solutionLink: '../solutions/0100-0199/0162-find-peak-element-medium',
+  },
+  {
+    problemName: '0153 - Find Minimum in Rotated Sorted Array',
+    difficulty: 'Medium',
+    leetCodeLink:
+      'https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/',
+    solutionLink: '',
+  },
+  {
+    problemName: '0240 - Search a 2D Matrix II',
+    difficulty: 'Medium',
+    leetCodeLink: 'https://leetcode.com/problems/search-a-2d-matrix-ii/',
+    solutionLink: '',
+  },
+  {
+    problemName: '0287 - Find the Duplicate Number',
+    difficulty: 'Medium',
+    leetCodeLink: 'https://leetcode.com/problems/find-the-duplicate-number/',
+    solutionLink:
+      '../solutions/0200-0299/0287-find-the-duplicate-number-medium',
+  },
+  {
+    problemName: '0540 - Single Element in a Sorted Array',
+    difficulty: 'Medium',
+    leetCodeLink:
+      'https://leetcode.com/problems/single-element-in-a-sorted-array/',
+    solutionLink:
+      '../solutions/0500-0599/0540-single-element-in-a-sorted-array-medium',
+  },
+  {
+    problemName: '0875 - Koko Eating Bananas',
+    difficulty: 'Medium',
+    leetCodeLink: 'https://leetcode.com/problems/koko-eating-bananas/',
+    solutionLink: '../solutions/0800-0899/0875-koko-eating-bananas-medium',
+  },
+  {
+    problemName: '1011 - Capacity to Ship Packages within d days',
+    difficulty: 'Medium',
+    leetCodeLink:
+      'https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/',
+    solutionLink:
+      '../solutions/1000-1099/1011-capacity-to-ship-packages-within-d-days-medium',
+  },
+  {
+    problemName: '1482 - Minimum Number of Days to Make m Bouquets',
+    difficulty: 'Medium',
+    leetCodeLink:
+      'https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/',
+    solutionLink:
+      '../solutions/1400-1499/1482-minimum-number-of-days-to-make-m-bouquets-medium',
+  },
+  {
+    problemName: '0004 - Median of Two Sorted Arrays',
+    difficulty: 'Hard',
+    leetCodeLink: 'https://leetcode.com/problems/median-of-two-sorted-arrays/',
+    solutionLink:
+      '../solutions/0000-0099/0004-median-of-two-sorted-arrays-hard',
+  },
+  {
+    problemName: '0154 - Find Minimum in Rotated Sorted Array II',
+    difficulty: 'Hard',
+    leetCodeLink:
+      'https://leetcode.com/problems/find-minimum-in-rotated-sorted-array-ii/',
+    solutionLink:
+      '../solutions/0100-0199/0154-find-minimum-in-rotated-sorted-array-ii-hard',
+  },
+];
+
+<Table title="" data={problems} />
