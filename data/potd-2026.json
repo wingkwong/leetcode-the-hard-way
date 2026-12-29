@@ -2532,5 +2532,12 @@
     "title": "Minimum Lights to Illuminate a Road",
     "slug": "minimum-lights-to-illuminate-a-road",
     "solutionUrl": "/solutions/3900-3999/minimum-lights-to-illuminate-a-road-medium/"
+  },
+  {
+    "date": "2026-12-29",
+    "questionId": "3530",
+    "title": "Maximum Profit from Valid Topological Order in DAG",
+    "slug": "maximum-profit-from-valid-topological-order-in-dag",
+    "solutionUrl": "/solutions/3500-3599/maximum-profit-from-valid-topological-order-in-dag-hard/"
   }
 ]
