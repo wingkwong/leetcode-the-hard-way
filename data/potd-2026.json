@@ -2539,5 +2539,12 @@
     "title": "Maximum Profit from Valid Topological Order in DAG",
     "slug": "maximum-profit-from-valid-topological-order-in-dag",
     "solutionUrl": "/solutions/3500-3599/maximum-profit-from-valid-topological-order-in-dag-hard/"
+  },
+  {
+    "date": "2026-12-30",
+    "questionId": "2053",
+    "title": "Kth Distinct String in an Array",
+    "slug": "kth-distinct-string-in-an-array",
+    "solutionUrl": "/solutions/2000-2099/kth-distinct-string-in-an-array-easy/"
   }
 ]
