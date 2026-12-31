@@ -2546,5 +2546,12 @@
     "title": "Kth Distinct String in an Array",
     "slug": "kth-distinct-string-in-an-array",
     "solutionUrl": "/solutions/2000-2099/kth-distinct-string-in-an-array-easy/"
+  },
+  {
+    "date": "2026-12-31",
+    "questionId": "1791",
+    "title": "Find Center of Star Graph",
+    "slug": "find-center-of-star-graph",
+    "solutionUrl": "/solutions/1700-1799/find-center-of-star-graph-easy/"
   }
 ]
