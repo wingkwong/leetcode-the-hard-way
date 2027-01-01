@@ -42,11 +42,37 @@ Output: 1
 
 ## Approach 1: Binary Search
 
-:::info[Prerequisite]
+A linear scan from version $1$ to $n$ would call `isBadVersion` up to $n$ times. The constraint $n \le 2^{31} - 1$ makes that too slow, so we need a search that uses as few API calls as possible.
 
-- [Binary Search](/tutorials/basic-topics/binary-search/)
+The versions form a monotonic sequence. Once a version is bad, every later version is also bad:
 
-:::
+$$
+[\underbrace{F, F, \ldots, F}_{\text{good}}, \underbrace{T, T, \ldots, T}_{\text{bad}}]
+$$
+
+The first bad version is the first $T$ in this sequence. That is the same pattern as finding the first true value in a sorted boolean array, so binary search applies.
+
+Keep a search range $[l, r]$. Initially $l = 1$ and $r = n$, because the first bad version is guaranteed to exist and must lie in that range.
+
+In each step, pick the middle version $m = l + (r - l) / 2$. This form avoids 32-bit overflow when $l$ and $r$ are close to $2^{31} - 1$.
+
+- If `isBadVersion(m)` is `false`, version $m$ is still good. The first bad version must be after $m$, so set $l = m + 1$.
+- If `isBadVersion(m)` is `true`, version $m$ is bad, but it may still be the first bad version. Keep $m$ in the range and set $r = m$.
+
+The loop stops when $l = r$. That remaining version is the first bad version.
+
+Walk through Example 1, where $n = 5$ and the first bad version is $4$:
+
+| step | $l$ | $r$ | $m$ | `isBadVersion(m)` | next range |
+| ---- | --- | --- | --- | ----------------- | ---------- |
+| 1    | 1   | 5   | 3   | `false`           | $[4, 5]$   |
+| 2    | 4   | 5   | 4   | `true`            | $[4, 4]$   |
+
+Now $l = r = 4$, so the answer is $4$.
+
+In Example 2, $n = 1$. The range starts as $[1, 1]$, the loop never runs, and the answer is $1$.
+
+The time complexity is $O(\log n)$, because each call to `isBadVersion` halves the remaining range, and the space Complexity is $O(1)$.
 
 <Tabs>
 <TabItem value="c++" label="C++">
