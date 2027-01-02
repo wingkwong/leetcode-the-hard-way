@@ -5,5 +5,12 @@
     "title": "First Bad Version",
     "slug": "first-bad-version",
     "solutionUrl": "/solutions/0200-0299/first-bad-version-easy/"
+  },
+  {
+    "date": "2027-01-02",
+    "questionId": "1796",
+    "title": "Second Largest Digit in a String",
+    "slug": "second-largest-digit-in-a-string",
+    "solutionUrl": "/solutions/1700-1799/second-largest-digit-in-a-string-easy/"
   }
 ]
